@@ -38,6 +38,7 @@ export const NAV: NavItem[] = [
   { id: 'travel', label: 'Getting there' },
   { id: 'qa', label: 'Q&A' },
   { id: 'know', label: 'Good to know' },
+  { id: 'rsvp', label: 'RSVP' },
 ]
 
 export const HERO = {
@@ -45,6 +46,9 @@ export const HERO = {
      should already know the shape of the day. */
   line: 'Tea at the house in the morning, vows at one, and a banquet that runs late.',
   sub: 'Everything you need is below.',
+  /* The one thing the page asks of a guest, offered before the scroll.
+     Same word as the nav link and the section it lands on. */
+  cta: 'RSVP',
 }
 
 export interface Movement {
@@ -235,15 +239,15 @@ export const KNOW = {
   items: [
     {
       q: 'How do we RSVP?',
-      a: 'By the card in your invitation. There is no form on this site — write on the card and put it back in the post. The reply-by date is on the card.',
+      a: 'With the form just below these questions. Find your name, tell us who is coming, and send it — it comes straight to the two of us. One reply covers everyone on your invitation, and the reply-by date is on the invitation itself.',
     },
     {
       q: 'Can I bring someone?',
-      a: 'Your invitation names everyone we have saved a seat for. We would happily invite the whole Bay Area, but the room has a number and we have reached it.',
+      a: 'Your invitation names everyone we have saved a seat for, and the RSVP form will show you the same number. We would happily invite the whole Bay Area, but the room has a number and we have reached it.',
     },
     {
       q: 'Are children welcome?',
-      a: 'Yes, and there will be somewhere for them to nap through the toasts. Tell us on your card if you are bringing them so we can seat you near a door.',
+      a: 'Yes, and there will be somewhere for them to nap through the toasts. Tell us in your RSVP if you are bringing them so we can seat you near a door.',
     },
     {
       q: 'What time should I actually arrive?',
@@ -259,7 +263,7 @@ export const KNOW = {
     },
     {
       q: 'I have a dietary restriction.',
-      a: 'Note it on your RSVP card. The banquet will have vegetarian and gluten-free courses, and we would rather ask you than guess.',
+      a: 'Note it in your RSVP. The banquet will have vegetarian and gluten-free courses, and we would rather ask you than guess.',
     },
     {
       q: 'Can I post photos?',
@@ -270,6 +274,90 @@ export const KNOW = {
       a: 'Warm in the afternoon and properly cold once the sun goes. Everyone who has not lived here gets this wrong exactly once.',
     },
   ] satisfies Faq[],
+}
+
+/** Small numbers in words, the way the rest of the page writes them. */
+function inWords(count: number): string {
+  const words = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+  return words[count - 1] ?? String(count)
+}
+
+/** "Linh" / "Linh and Sam" / "Linh, Sam and Jo". */
+function listed(names: string[]): string {
+  if (names.length <= 1) return names[0] ?? ''
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+}
+
+/* THE FORM'S WORDS ARE PLAIN ON PURPOSE. Everywhere else on this page
+   the copy can afford a turn of phrase, because nobody has to act on
+   it. Here a guest is being asked to do something, in order, and every
+   label is an instruction: say what to type, say what happens next. */
+export const RSVP = {
+  eyebrow: 'RSVP',
+  title: 'Let us know',
+  intro:
+    'It takes about a minute. Find your invitation, tell us who is coming, and send. One reply covers everyone on your invitation.',
+
+  done: 'Done',
+
+  find: {
+    title: 'Find your invitation',
+    label: 'Your first or last name',
+    placeholder: 'Start typing your name',
+    hint: 'Type at least two letters, then choose your name from the list that appears.',
+    listLabel: 'Matching invitations',
+    notFound: (typed: string) => `No invitation found for “${typed}”.`,
+    notFoundHelp:
+      'Check the spelling, or try the name written on your envelope. Still stuck? Tell one of us and we will sort it out.',
+    saved: (count: number) =>
+      count === 1 ? 'We have saved a seat for you.' : `We have saved ${inWords(count)} seats for you.`,
+    change: 'Not you? Change',
+  },
+
+  /* "I" for an invitation of one, "we" for more. A guest invited alone
+     shouldn't have to answer for a "we" that isn't coming. */
+  attendance: {
+    title: 'Can you make it?',
+    yes: (saved: number) => (saved === 1 ? 'Yes, I’ll be there' : 'Yes, we’ll be there'),
+    no: (saved: number) => (saved === 1 ? 'No, I can’t make it' : 'No, we can’t make it'),
+  },
+
+  guests: {
+    title: 'Who is coming?',
+    count: 'How many of you are coming?',
+    countHint: (saved: number) => `Choose up to ${inWords(saved)}.`,
+    countMissing: 'Choose how many of you are coming.',
+    name: (position: number) => `Guest ${position}`,
+    namePlaceholder: 'Full name',
+    namesMissing: 'Add a name for each guest, or choose a smaller number above.',
+  },
+
+  note: {
+    title: 'Anything we should know?',
+    hint: 'Optional. Dietary needs, children coming along, anything else.',
+  },
+
+  send: 'Send RSVP',
+  sending: 'Sending…',
+
+  /* Says what happened AND what didn't. A guest who sees a vague error
+     can't tell whether their reply half-arrived; this one can. */
+  failed:
+    'That did not send, and nothing has reached us. Please try again in a moment — or tell one of us directly.',
+
+  thanks: {
+    accepted: {
+      title: 'Thank you. You are on the list.',
+      body: (names: string[]) =>
+        `We have ${listed(names)} down for ${parts ? `${parts.month} ${parts.day}` : 'the day'}.`,
+    },
+    declined: {
+      title: 'Thank you for telling us.',
+      body: 'We are sorry you can’t be there. You will be missed.',
+    },
+    change: 'If plans change, send it again — we go by your latest reply.',
+    again: 'Change your reply',
+  },
 }
 
 export const GIFTS = {

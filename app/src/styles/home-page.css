@@ -31,6 +31,21 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
+/* IN-PAGE LINKS GLIDE. The nav, the hero's RSVP button and the skip link
+   all point at sections of this same page, and jumping there instantly
+   loses the reader: the screen changes and nothing says where they went
+   or how far. Sliding shows the page going past.
+
+   One declaration, and the browser does the rest — it picks the pace,
+   it stops the moment the reader scrolls for themselves, and it honours
+   scroll-padding-top above. A scripted scroll would have to get all
+   three right by hand.
+
+   Opt-in, so reduced motion keeps the instant jump. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 body {
   min-height: 100%;
   color: var(--ink-read);

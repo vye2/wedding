@@ -1,8 +1,8 @@
 # Ashley &amp; Victor — Wedding Website
 
 A bespoke wedding website designed to look like fine wedding stationery and
-hosted for free on **GitHub Pages**. No backend, and no RSVP — replies come back
-on the card in the paper invitation.
+hosted for free on **GitHub Pages**. No backend: the RSVP form on the main page
+emails each reply to the couple through a form relay — see [RSVP](#rsvp).
 
 **Two pages, one React app** (React 19 + TypeScript + Vite, CSS Modules). All
 source lives in **`app/`**; `npm run build` compiles both pages and puts the
@@ -10,7 +10,7 @@ results back in the repo root, because Pages serves this repo's root directly.
 
 - **`wedding/index.html`** — the main page, served at
   **`ashleyhuynh.victorye.me/wedding`**. The schedule, what to wear, getting
-  there, a Q&A with the two of them, and the practical questions.
+  there, a Q&A with the two of them, the practical questions, and the RSVP.
 - **`save-the-date.html`** — one non-scrolling screen: an envelope that opens.
 
 Both are **generated**. Edit `app/`, run `npm run build`, commit the output.
@@ -21,8 +21,10 @@ it.
 
 > ⚠️ **Placeholder content.** The venues are unnamed, the times are close but
 > unconfirmed, and the Q&A answers are invented — see the warning below before
-> this goes anywhere near a guest. No real guest data, emails, or phone numbers
-> are in this repo.
+> this goes anywhere near a guest. The guest list in `app/src/home/guests.ts` is
+> sample names too. No real guest data, emails, or phone numbers are in this
+> repo **yet** — the real guest list will be, once you put it there, and it
+> ships to every visitor's browser. See [RSVP](#rsvp).
 
 ## What's here
 
@@ -43,10 +45,13 @@ it.
 │       │
 │       ├── home/                 # ---- the main page ----
 │       │   ├── content.ts        # EVERY WORD on the main page, in one file
+│       │   ├── guests.ts         # THE GUEST LIST: name → seats. Sample data — replace it
+│       │   ├── sendRsvp.ts       # emails a reply via Web3Forms; the access key goes here
 │       │   ├── Home.tsx          # section order
 │       │   ├── useReveal.ts      # one observer for the whole page
 │       │   └── components/       # TopNav, Hero, Knot, TheDay, PhotoBand, Wear,
-│       │                         #   Travel, QandA, GoodToKnow, Gifts, SiteFooter
+│       │                         #   Travel, QandA, GoodToKnow, Rsvp, NameSearch,
+│       │                         #   Gifts, SiteFooter
 │       │
 │       └── styles/
 │           ├── tokens.css        # THE PALETTE + reduced-motion base (shared)
@@ -89,12 +94,13 @@ The sections, in the order a guest needs them:
 
 | Section | What it does |
 | --- | --- |
-| Hero | The date, the names, the bow being tied, and the shape of the day in one sentence |
+| Hero | The date, the names, the bow being tied, the shape of the day in one sentence — and an **RSVP** button that goes straight to the form |
 | The day | Organised by **place** — at the house / at the church / at the banquet — because "where am I meant to be" is the real question, not "what happens at one o'clock" |
 | What to wear | Garden formal, plus the four specific things a guest at *this* wedding would otherwise get wrong |
 | Getting there | Airports, the hotel block, parking and the shuttle |
 | **Q&A** | Eight questions the two of them answered **separately**, on opposite sides of the thread. The answers often disagree — the layout is what makes that legible |
 | Good to know | The practical FAQ. Native `<details>`, so it works before the JavaScript loads |
+| **RSVP** | A reply card in numbered steps. Find your invitation, and it offers exactly the seats saved for it — see [RSVP](#rsvp) |
 | Gifts | Short, and in their own voice |
 
 Two rules hold the design together:
@@ -103,11 +109,13 @@ Two rules hold the design together:
   Ashley or Victor is saying, Inter for times, labels and logistics. The
   typeface tells you which mode you're reading.
 - **The eyebrows are labels, not decoration** — they repeat the nav's wording
-  exactly. There is no `01 / 02 / 03` numbering anywhere: only the schedule is a
-  sequence, and it already has real times to count by.
-
-**There is no RSVP on this site**, by design — replies come back on the card in
-the paper invitation, and the FAQ says so.
+  exactly. There is no `01 / 02 / 03` numbering on the sections: only the schedule
+  is a sequence, and it already has real times to count by. (The RSVP's steps
+  *are* numbered — that one is a sequence a guest has to follow.)
+- **In-page links glide.** The nav, the hero's RSVP button and the skip link
+  scroll the page to their section rather than jumping, so a guest sees how far
+  they went. It is one line of CSS (`scroll-behavior` in `home-page.css`), and
+  it stays an instant jump under `prefers-reduced-motion`.
 
 > **The one colour outside the locked palette** is `--thread` (`#a63b2a`), a
 > lacquer red. It's justified: red is the actual colour of both families'
@@ -312,15 +320,85 @@ The published URLs are:
 
 ## RSVP
 
-There isn't one, and that's the decision — replies come back on the card in the
-paper invitation. The FAQ's first question says so in as many words.
+The RSVP is the section after the practical questions: by then a guest knows
+what they are saying yes to. The hero's **RSVP** button and the nav both go
+straight to it.
 
-The previous version of this site carried a form that validated, showed a
-thank-you, and **sent nothing anywhere**, which is worse than having no form at
-all: a guest could reasonably believe they had replied. It went with the old
-homepage. If you ever do want online replies, add a section to
-`app/src/home/` and wire it to Formspree or a Google Form — but don't ship a
-form that only pretends to work.
+It is one card of numbered steps. All of them are visible from the start, so a
+guest can see how much there is; each opens when the one before it is answered.
+
+1. **Find your invitation.** The guest types a name into a search box and picks
+   theirs from the dropdown. The box is then replaced by a panel naming them,
+   with "Not you? Change" to go back.
+2. **Can you make it?** Yes or no.
+3. **Who is coming?** "How many of you are coming?" offers **1 up to the seats
+   saved for that invitation and nothing higher** — the choices are the limit.
+   Then one labelled name field per person, the first filled in with the name
+   they picked. An invitation for one skips this step entirely.
+4. **Anything we should know?** Optional.
+
+The send button appears once step 2 is answered. The form only says "thank you"
+once the relay has confirmed the email; if sending fails it says plainly that
+nothing arrived, and keeps everything the guest typed.
+
+### The guest list — `app/src/home/guests.ts`
+
+One table, name → seats:
+
+```ts
+const SEATS_BY_NAME: Record<string, number> = {
+  'Linh Tran': 2,       // Linh and one other
+  'Priya Raman': 1,     // Priya alone
+}
+```
+
+- **The number includes the person named.**
+- **Every name in there now is a sample.** Replace the table with the real list.
+- Search ignores case and accents (`nguyen` finds `Nguyễn`, `dang` finds `Đặng`)
+  and matches the start of any word, in any order.
+- Nothing is suggested until two letters are typed, and at most six names show.
+
+> ⚠️ **The guest list is public.** There is no server, so the table is compiled
+> into the page's JavaScript, and it is committed here — in the source and again
+> in the built bundle. Anyone who opens the page's script can read every name
+> and seat count. The two-letter minimum is a courtesy, not a lock. Don't put
+> anything in that file you wouldn't read out at the reception.
+
+### Sending — `app/src/home/sendRsvp.ts`
+
+A static site can't send email, so the page posts each reply to
+[Web3Forms](https://web3forms.com), which emails it on to the address its access
+key was issued to. The key is set in `ACCESS_KEY` in
+`app/src/home/sendRsvp.ts`. It is designed to be public, so it is committed; the
+email address itself never appears in the repo or the page.
+
+To send replies somewhere else, enter the new address at **web3forms.com**,
+paste the key it emails you over the old one, and `npm run build`.
+
+If the key is ever empty or wrong **every reply fails**, and the form says so —
+it does not pretend. After any change here, send yourself a real reply from the
+page and check it lands.
+
+Each reply arrives as one email, subject `RSVP: <name> — attending, 2 of 3` (or
+`— not attending`), with the invitation, the reply, the seats used, the guests'
+names and any note as separate rows. A guest who replies twice sends two emails;
+the thank-you tells them the latest one counts.
+
+Things to know about the relay:
+
+- The free plan allows **250 replies a month**. Check that against the guest
+  list before the invitations go out.
+- It is meant to be called from a browser, which is what this does. Its docs
+  say server-side use needs a paid plan, so don't judge it by a `curl` test —
+  test it by sending a reply from the page.
+- Replies pass through Web3Forms' servers on the way to the inbox.
+- To use a different relay (Formspree, a Google Apps Script), `sendRsvp()` is
+  the only function that knows which one it is.
+
+> The previous version of this site carried a form that validated, showed a
+> thank-you, and **sent nothing anywhere** — worse than no form at all, because
+> a guest could reasonably believe they had replied. That is the failure this
+> one is built to make impossible: success is shown only on the relay's say-so.
 
 ## Accessibility & quality notes
 

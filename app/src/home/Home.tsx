@@ -3,6 +3,7 @@ import { GoodToKnow } from './components/GoodToKnow'
 import { Hero } from './components/Hero'
 import { PhotoBand } from './components/PhotoBand'
 import { QandA } from './components/QandA'
+import { Rsvp } from './components/Rsvp'
 import { SiteFooter } from './components/SiteFooter'
 import { TheDay } from './components/TheDay'
 import { TopNav } from './components/TopNav'
@@ -19,6 +20,10 @@ import s from './Home.module.css'
    mark. Only then does the page ask for their attention rather than
    giving them something: the Q&A is the reward for having read the
    practical part, not the toll before it.
+
+   The RSVP comes after the practical questions, not before them. It is
+   the one thing the page asks a guest to DO, and they can answer it
+   properly once they know what they are saying yes to.
 
    The through-line is a red thread — the one that ties two people who
    are meant to meet. It knots under the names, runs down the spine of
@@ -43,6 +48,7 @@ export function Home() {
         <Travel />
         <QandA />
         <GoodToKnow />
+        <Rsvp />
         <Gifts />
       </main>
 

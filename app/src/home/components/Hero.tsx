@@ -27,6 +27,12 @@ export function Hero() {
 
         <p className={s.line}>{HERO.line}</p>
         <p className={s.sub}>{HERO.sub}</p>
+
+        {/* A guest who arrives already knowing the details — the
+            invitation is on the fridge — has come here to do one thing.
+            This is that thing, before the scroll. A link, not a button:
+            it goes somewhere, and it should work as an address too. */}
+        <a className={s.cta} href="#rsvp">{HERO.cta}</a>
       </div>
     </header>
   )

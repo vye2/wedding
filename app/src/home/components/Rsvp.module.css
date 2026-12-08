@@ -1,0 +1,521 @@
+.section { padding: var(--step) 0; }
+
+/* One card on the thread, in the same paper-and-hairline dress as the
+   travel cards. The paper is what lets the thread pass behind.
+
+   INSIDE THE CARD, CONTROLS LOOK LIKE CONTROLS. The first version drew
+   its fields as bare hairlines and its buttons as tracked small caps —
+   handsome, and nobody could tell what was a field. So: white boxes with
+   a real border for anything you type in or tap, sentence-case labels at
+   a readable size, and one unmistakable button at the end. The page's
+   character is in the card, the steps and the type; the controls are
+   allowed to be ordinary. */
+.card {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: clamp(1.6rem, 4.5vw, 2.6rem);
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.form { display: flex; flex-direction: column; }
+
+/* ---- Steps ---- */
+.step {
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--line);
+}
+.step:first-child { padding-top: 0; border-top: 0; }
+
+/* A step that isn't open yet is just its heading, so it takes less room
+   — the card reads as a short list with one item unfolded. */
+.step[data-state="upcoming"] { padding: 1.05rem 0; }
+
+.stepHead {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/* The open ring the page marks a voice with, large enough to hold a
+   numeral. Answering the step ties it off: filled, with a tick. */
+.marker {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--thread);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transition: background 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft);
+}
+.marker svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: none;
+  stroke: var(--ivory);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.step[data-state="done"] .marker { background: var(--sage-700); border-color: var(--sage-700); }
+.step[data-state="upcoming"] .marker { border-color: var(--sage-300); color: var(--muted); }
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 3.4vw, 1.5rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.step[data-state="upcoming"] .stepTitle { color: var(--muted); }
+
+/* Indented to sit under the title, so the numbers form a clear column
+   of their own down the left of the card. */
+.stepBody {
+  margin-top: 1.1rem;
+  padding-left: 2.55rem;
+}
+
+/* ---- Fields ---- */
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  margin: 0 0 0.45rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-read);
+}
+
+/* --sage-500 is the lightest sage that clears 3:1 against the paper,
+   which is the floor for the edge of something you are meant to find. */
+.input,
+.textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--sage-500);
+  border-radius: 3px;
+  background: var(--white);
+  font-family: var(--font-body);
+  /* Not smaller. Under 16px, iOS Safari zooms the whole page in when the
+     field takes focus and doesn't zoom back out. */
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ink-read);
+  appearance: none;
+}
+.input { min-height: 3rem; }
+.textarea { min-height: 5.5rem; line-height: 1.5; resize: vertical; }
+
+.input::placeholder,
+.textarea::placeholder { color: var(--muted); opacity: 1; }
+
+/* The thread, as the page's one focus colour. Two pixels of it, and
+   still a line: it never fills anything. */
+.input:focus-visible,
+.textarea:focus-visible {
+  outline: none;
+  border-color: var(--thread);
+  box-shadow: 0 0 0 1px var(--thread);
+}
+
+.input[aria-invalid="true"] { border-color: var(--thread-deep); }
+
+.hint {
+  margin-top: 0.55rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.error {
+  margin-top: 0.55rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--thread-deep);
+}
+
+/* ---- Step 1, searching ---- */
+.search { position: relative; }
+
+.search .input { padding-left: 2.75rem; }
+
+/* A magnifying glass, because it is the quickest way to say "this box
+   looks things up" before a single word of the label has been read. */
+.searchIcon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+/* White, and the only shadow on the page: this is the one thing here
+   that genuinely floats above the sheet, and it should look like it. */
+.matches {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.35rem 0;
+  list-style: none;
+  background: var(--white);
+  border: 1px solid var(--sage-300);
+  border-radius: 3px;
+  box-shadow: 0 14px 34px -18px rgba(61, 58, 54, 0.45);
+}
+
+/* Tall enough to hit with a thumb. */
+.match {
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ink-read);
+  cursor: pointer;
+}
+
+/* One state for the mouse and the arrow keys — hovering moves the same
+   highlight the keyboard does, so there are never two of them. */
+.match[aria-selected="true"] {
+  background: var(--sage-50);
+  box-shadow: inset 2px 0 0 var(--thread);
+}
+
+/* ---- Step 1, found ----
+   Deliberately not a text field any more. See NameSearch.tsx. */
+.picked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.7rem;
+  min-height: 3rem;
+  padding: 0.15rem 0.9rem;
+  border: 1px solid var(--sage-300);
+  border-radius: 3px;
+  background: var(--sage-50);
+}
+/* Focus is moved here when the search box it replaces disappears, so a
+   keyboard or screen-reader user lands on their own name. It isn't a
+   control, so it doesn't wear the ring. */
+.picked:focus { outline: none; }
+
+.pickedTick {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--sage-700);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pickedName {
+  flex: 1 1 8rem;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* Looks like a link, because it undoes rather than does — but it is as
+   tall as a thumb, which a line of underlined text on its own is not. */
+.linkButton {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 0.1rem;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--sage-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.2s var(--ease-soft);
+}
+.linkButton:hover { color: var(--thread); }
+
+/* What we have saved them. This is the couple speaking, so it is the
+   serif — the one line on the card that isn't a label or a control. */
+.saved {
+  margin-top: 0.8rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.22rem;
+  line-height: 1.35;
+  color: var(--sage-700);
+}
+
+/* ---- Step 2: yes or no ----
+   Two full-width choices, stacked. Side by side they were neater and
+   the longer of the two wrapped on anything narrower than a laptop. */
+.answers { display: grid; gap: 0.6rem; }
+
+.answer,
+.count { position: relative; display: block; cursor: pointer; }
+
+/* The real radio stays in the page — focusable, arrow-key operable,
+   announced — and is only hidden from sight. The box beside it is what
+   shows its state. */
+.answer input,
+.count input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.answerBox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--sage-500);
+  border-radius: 3px;
+  background: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  transition: background 0.2s var(--ease-soft), border-color 0.2s var(--ease-soft),
+    box-shadow 0.2s var(--ease-soft);
+}
+.answer:hover .answerBox { border-color: var(--sage-700); }
+
+/* Chosen: a second pixel of border (drawn inside, so nothing shifts), a
+   wash of sage, and the ring filled in. Three signals, because colour
+   alone is not one. */
+.answer input:checked + .answerBox {
+  border-color: var(--sage-700);
+  background: var(--sage-50);
+  box-shadow: inset 0 0 0 1px var(--sage-700);
+}
+
+.answer input:focus-visible + .answerBox,
+.count input:focus-visible + .countBox { outline: 2px solid var(--thread); outline-offset: 3px; }
+
+.ring {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--thread);
+}
+.ring::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--thread-deep);
+  transform: scale(0);
+  transition: transform 0.22s var(--ease);
+}
+.answer input:checked + .answerBox .ring::after { transform: scale(1); }
+
+/* ---- Step 3: how many, then who ----
+   One square per seat saved, and no more squares than seats. That is
+   the whole of the limit. */
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.countBox {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--sage-500);
+  border-radius: 3px;
+  background: var(--white);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transition: background 0.2s var(--ease-soft), border-color 0.2s var(--ease-soft),
+    color 0.2s var(--ease-soft);
+}
+.count:hover .countBox { border-color: var(--sage-700); }
+.count input:checked + .countBox {
+  border-color: var(--sage-700);
+  background: var(--sage-700);
+  color: var(--ivory);
+}
+
+.names {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+/* ---- Sending ---- */
+.finish {
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* The full width of the card, so it is the last thing on it and the
+   only thing it could be. Sage, not red: the thread is never a fill and
+   never a button — see tokens.css — and --sage-700 is the one sage dark
+   enough to carry small white capitals. */
+.send {
+  width: 100%;
+  min-height: 3.4rem;
+  padding: 1rem 1.8rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--sage-700);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  cursor: pointer;
+  transition: background 0.25s var(--ease-soft);
+}
+.send:hover { background: var(--ink); }
+.send[aria-disabled="true"],
+.send[aria-disabled="true"]:hover { background: var(--sage-700); opacity: 0.65; cursor: progress; }
+
+.failed {
+  padding: 0.15rem 0 0.15rem 0.95rem;
+  border-left: 1px solid var(--thread);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-read);
+}
+
+/* ---- Sent ----
+   Back in the couple's voice, so back in the serif, and centred like
+   the gift note below it: the card has stopped being a form. */
+.thanks { text-align: center; }
+
+.thanksTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.6rem, 4.4vw, 2.1rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.thanksBody {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.4vw, 1.18rem);
+  line-height: 1.65;
+  color: var(--ink-read);
+}
+
+.thanksNote {
+  margin-top: 1.5rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.secondary {
+  margin-top: 1rem;
+  min-height: 2.9rem;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid var(--sage-700);
+  border-radius: 3px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sage-700);
+  cursor: pointer;
+  transition: background 0.2s var(--ease-soft);
+}
+.secondary:hover { background: var(--sage-50); }
+
+/* For the words a screen reader needs and a sighted guest can already
+   see drawn: "2." and "Done". */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Arriving ----
+   Each step unfolds as the one before it is answered. Not `data-reveal`:
+   that is wired once, at load, to things already on the page, and
+   everything here is mounted later. */
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.stepBody,
+.saved,
+.names > *,
+.finish,
+.thanks { animation: arrive 0.45s var(--ease-soft) both; }
+
+/* ============================ PHONES ============================
+   KEEP LAST. The thread is at the left edge, so the card sits beside it
+   like everything else — and gives its padding and the steps' indent
+   back, since a phone has neither to spare. */
+@media (max-width: 62rem) {
+  .card {
+    max-width: 26rem;
+    margin-left: 0;
+    padding: 1.35rem 1.15rem 1.4rem;
+  }
+
+  .stepBody { padding-left: 0; }
+}
