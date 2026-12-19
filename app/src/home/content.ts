@@ -430,7 +430,7 @@ export const GIFTS = {
   eyebrow: 'Gifts',
   title: 'Your presence is the best gift',
   body:
-    'Many of you are traveling a long way to be with us, and that truly is the gift. We don’t have a registry, but if you would like to make a contribution, please feel free to reach out to Ashley or Victor. Please know that nothing is expected.',
+    'Many of you are traveling a long way to be with us, and that truly is the gift. We don’t have a registry, but if you would like to make a contribution, please feel free to reach out to Ashley or Victor.',
 }
 
 export const FOOTER = {

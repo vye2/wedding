@@ -26,6 +26,10 @@ export interface Invitation {
 }
 
 const SEATS_BY_NAME: Record<string, number> = {
+  /* FOR TESTING THE LIVE FORM. Type "test" in the RSVP search to find
+     it. A reply to it arrives like any other, with this name in the
+     subject. Remove it before the invitations go out. */
+  'Test Invitation': 3,
   'Linh Tran': 2,
   'Thảo Nguyễn': 1,
   'Minh Châu Đặng': 4,
