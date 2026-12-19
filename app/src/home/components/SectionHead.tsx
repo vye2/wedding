@@ -10,8 +10,8 @@ export interface SectionHeadProps {
 }
 
 /* The eyebrow is a label, not decoration — it repeats the nav's wording
-   exactly, so a guest who clicked "What to wear" lands on something that
-   says "What to wear". That is the whole job. It is deliberately not a
+   exactly, so a guest who clicked "Good to know" lands on something that
+   says "Good to know". That is the whole job. It is deliberately not a
    number: only the schedule is a sequence, and the schedule already has
    real times to count by. */
 export function SectionHead({ eyebrow, title, titleId, intro }: SectionHeadProps) {

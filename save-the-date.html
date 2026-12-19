@@ -47,16 +47,29 @@
        ?v= included, or the browser fetches the image twice. -->
   <link rel="preload" as="image" href="/assets/bg-floral.webp?v=4" type="image/webp" fetchpriority="high" />
 
-  <!-- Fonts: Cormorant Garamond (display serif) + Inter (labels) + Great Vibes (calligraphy).
+  <!-- Fonts: Cormorant Garamond (display serif) + Inter (labels) + Monsieur La Doulaise (the names).
        Cormorant 300 is requested for the daintier "Save the Date"; without it here
        the browser would fall back to 400 and the line would lose its fineness. -->
+  <!-- Ms Claudy, the names: Calamar Studio's font, installed free for
+       personal use, served from /assets/fonts/ms-claudy.otf. Monsieur La
+       Doulaise is still requested from Google Fonts below as the stand-in
+       while it loads or if it ever fails. The face is declared here, not in
+       the stylesheets, so the no-JavaScript block can use it too. -->
+  <link rel="preload" href="/assets/fonts/ms-claudy.otf?v=1" as="font" type="font/otf" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Ms Claudy';
+      src: url('/assets/fonts/ms-claudy.otf?v=1') format('opentype');
+      font-display: swap;
+    }
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="/assets/std/std-DR02k556.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/std/tokens-Da3fQ5SK.js">
-  <link rel="stylesheet" crossorigin href="/assets/std/tokens-Ctq8DXw5.css">
-  <link rel="stylesheet" crossorigin href="/assets/std/std-DzuxTj-N.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Monsieur+La+Doulaise&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/assets/std/std-Bz39jNZP.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/std/tokens-7PmQt2M5.js">
+  <link rel="stylesheet" crossorigin href="/assets/std/tokens-Ce54hWHz.css">
+  <link rel="stylesheet" crossorigin href="/assets/std/std-DaKazrnW.css">
 </head>
 <body>
   <div id="root"></div>
@@ -97,8 +110,8 @@
       }
       .nojs__names {
         margin: 0;
-        font-family: 'Great Vibes', 'Cormorant Garamond', cursive; font-weight: 400;
-        font-size: clamp(2.6rem, 11vw, 3.4rem); line-height: 1.02; color: #3d3a36;
+        font-family: 'Ms Claudy', 'Monsieur La Doulaise', 'Cormorant Garamond', cursive; font-weight: 400;
+        font-size: clamp(2.4rem, 12vw, 4rem); line-height: 1.1; color: #3d3a36;
       }
       .nojs__rule {
         width: 44%; height: 1px; margin: 1.5rem auto;

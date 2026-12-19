@@ -18,7 +18,7 @@
        change them here too. -->
 
   <!-- SEO -->
-  <meta name="description" content="Ashley Huynh &amp; Victor Ye are getting married on Saturday, May 15, 2027, in the San Francisco Bay Area. The schedule, what to wear, where to stay, and a Q&amp;A with the two of us." />
+  <meta name="description" content="Ashley Huynh &amp; Victor Ye are getting married on Saturday, May 15, 2027, in the San Francisco Bay Area. The schedule, where to stay, a Q&amp;A with the two of us, and the RSVP." />
   <meta name="theme-color" content="#9caf88" />
 
   <!-- Open Graph. Absolute URLs: several crawlers refuse to resolve a
@@ -28,7 +28,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ashleyhuynh.victorye.me/wedding/" />
   <meta property="og:title" content="Ashley &amp; Victor · We're Getting Married" />
-  <meta property="og:description" content="Saturday, May 15, 2027 · San Francisco Bay Area. Tea at the house in the morning, vows at one, and a banquet that runs late." />
+  <meta property="og:description" content="Saturday, May 15, 2027 · San Francisco Bay Area. A morning ceremony in San Jose, and dinner that evening in Burlingame." />
   <meta property="og:image" content="https://ashleyhuynh.victorye.me/assets/og-image.png" />
   <meta property="og:site_name" content="Ashley &amp; Victor" />
 
@@ -44,16 +44,29 @@
   <!-- Fonts. Same three faces as the save-the-date, so the two pages are
        recognisably one site — but this page asks for the italics and the
        lighter display weights it needs for long-form reading, which the
-       card never used. Great Vibes appears exactly twice here (the hero
-       and the footer) and is still worth the request: it is what the
-       couple's name looks like on this site. -->
+       card never used. Monsieur La Doulaise, the script, appears exactly
+       twice here (the hero and the footer) and is still worth the
+       request: it is what the couple's names look like on this site. -->
+  <!-- Ms Claudy, the names: Calamar Studio's font, installed free for
+       personal use, served from /assets/fonts/ms-claudy.otf. Monsieur La
+       Doulaise is still requested from Google Fonts below as the stand-in
+       while it loads or if it ever fails. The face is declared here, not in
+       the stylesheets, so the no-JavaScript block can use it too. -->
+  <link rel="preload" href="/assets/fonts/ms-claudy.otf?v=1" as="font" type="font/otf" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Ms Claudy';
+      src: url('/assets/fonts/ms-claudy.otf?v=1') format('opentype');
+      font-display: swap;
+    }
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="/assets/std/home-DPu5bHHh.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/std/tokens-Da3fQ5SK.js">
-  <link rel="stylesheet" crossorigin href="/assets/std/tokens-Ctq8DXw5.css">
-  <link rel="stylesheet" crossorigin href="/assets/std/home-BhdjSk4Z.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Monsieur+La+Doulaise&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/assets/std/home-BkE8_vyD.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/std/tokens-7PmQt2M5.js">
+  <link rel="stylesheet" crossorigin href="/assets/std/tokens-Ce54hWHz.css">
+  <link rel="stylesheet" crossorigin href="/assets/std/home-BGhOAsIc.css">
 </head>
 <body>
   <div id="root"></div>
@@ -75,8 +88,8 @@
       }
       .nojs__names {
         margin: 0;
-        font-family: 'Great Vibes', cursive; font-weight: 400;
-        font-size: clamp(2.6rem, 11vw, 3.6rem); line-height: 1.02; color: #332f2a;
+        font-family: 'Ms Claudy', 'Monsieur La Doulaise', cursive; font-weight: 400;
+        font-size: clamp(2.6rem, 13vw, 4.4rem); line-height: 1.1; color: #332f2a;
       }
       .nojs__rule { width: 40%; height: 1px; margin: 1.6rem auto; background: #a63b2a; opacity: 0.4; }
       .nojs__line {
@@ -103,11 +116,10 @@
       <p class="nojs__eyebrow">Saturday · May 15 · 2027</p>
       <h1 class="nojs__names">Ashley &amp; Victor</h1>
       <div class="nojs__rule"></div>
-      <p class="nojs__line">Tea at the house in the morning, vows at one, and a banquet that runs late.</p>
+      <p class="nojs__line">A morning ceremony in San Jose, and dinner that evening in Burlingame.</p>
       <ul class="nojs__day">
-        <li><b>At the house · 10:00 AM</b> The tea ceremony — family and wedding party.</li>
-        <li><b>At the church · 1:00 PM</b> The ceremony — doors at 12:30, seated by 12:45.</li>
-        <li><b>At the banquet · 5:30 PM</b> Cocktails, then dinner at 6:30.</li>
+        <li><b>The ceremony · 11:30 AM</b> St. Francis of Assisi Parish, 5111 San Felipe Road, San Jose, CA 95135. It begins at 11:30 sharp — please arrive 30 minutes early.</li>
+        <li><b>The reception · 5:30 PM</b> Grand Harbor Restaurant, 1492 Old Bayshore Highway, Burlingame, CA 94010. Dinner at 6:30.</li>
       </ul>
       <p class="nojs__foot">Details are still being confirmed. The RSVP form needs JavaScript — switch it on and reload, or tell us directly.</p>
     </div>

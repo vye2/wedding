@@ -1,10 +1,21 @@
 /* =====================================================================
    Every word on the main page, in one file.
 
-   ALL OF IT IS PLACEHOLDER. The relationship in the Q&A is invented, the
-   times are close but unconfirmed, and the venues aren't named yet. The
-   page says so where a guest could be misled — see qa.note and the
-   footer — so nothing here reads as fact before it is one.
+   WHAT IS REAL AND WHAT ISN'T YET. The schedule and the two venues are
+   real — given by the couple — and so are the Q&A (their own questions
+   and answers, tightened) and the photographs. Where to stay is a live
+   map of hotels inside the practical questions, not a list of ours (see
+   STAY22). A few practical
+   answers in KNOW are still unconfirmed — the nap room, the vegetarian
+   and gluten-free courses, phones away during the vows — and so is the
+   registry in GIFTS.
+
+   There is no dress-code section and no "getting around" card: the
+   couple took both out. Parking, rides and the drive between the venues
+   are covered in the schedule and in KNOW.
+
+   The tea ceremony is NOT on this page, on purpose: it is for the two
+   families only, and the couple asked for it to be left out.
 
    The date is NOT repeated here. It comes from config.ts, the same
    source the save-the-date's countdown uses, and is formatted for
@@ -34,196 +45,247 @@ export interface NavItem {
 
 export const NAV: NavItem[] = [
   { id: 'day', label: 'The day' },
-  { id: 'wear', label: 'What to wear' },
-  { id: 'travel', label: 'Getting there' },
   { id: 'qa', label: 'Q&A' },
   { id: 'know', label: 'Good to know' },
   { id: 'rsvp', label: 'RSVP' },
 ]
 
 export const HERO = {
-  /* The thesis, not a welcome message. A guest who reads only this line
-     should already know the shape of the day. */
-  line: 'Tea at the house in the morning, vows at one, and a banquet that runs late.',
+  /* The shape of the day in one plain sentence. A guest who reads only
+     this line should already know where they need to be, and roughly
+     when. */
+  line: 'A morning ceremony in San Jose, and dinner that evening in Burlingame.',
   sub: 'Everything you need is below.',
   /* The one thing the page asks of a guest, offered before the scroll.
      Same word as the nav link and the section it lands on. */
   cta: 'RSVP',
 }
 
+/** A link that opens a place in Google Maps, on whatever device the
+ *  guest is holding. Name and address together, so it lands on the
+ *  venue itself rather than on a pin in the road. */
+export function mapLink(name: string, address: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name}, ${address}`)}`
+}
+
 export interface Movement {
-  /** The place is the heading, because place is what a guest needs. */
+  /** The venue is the heading, because where to be is what a guest needs. */
   place: string
+  address: string
   time: string
   timeNote?: string
   title: string
-  who: string
   body: string
 }
 
 export const DAY = {
   eyebrow: 'The day',
-  title: 'It moves three times',
+  title: 'The ceremony and the reception',
+  /* The distance is an estimate from the two addresses (San Jose to
+     Burlingame, mostly on US-101). Check it against a map before the
+     invitations go out. */
   intro:
-    'All of it is in the Bay Area, and all of it is on the Saturday. Times are close to final; the venues are still being confirmed.',
+    'Both are on the same Saturday: the ceremony in San Jose in the morning, and the reception in Burlingame in the evening. The two are about 45 miles apart, so allow about an hour to drive between them.',
+  mapLabel: 'Open in Maps',
   movements: [
     {
-      place: 'At the house',
-      time: '10:00 AM',
-      title: 'The tea ceremony',
-      who: 'Family and wedding party',
-      body:
-        'We serve tea to our parents and grandparents in order of seniority, and they give us their blessing. It is short, it is the part we will both cry at, and there is a great deal of bowing. Hold the cup with both hands and you will be fine.',
-    },
-    {
-      place: 'At the church',
-      time: '1:00 PM',
-      timeNote: 'doors at 12:30',
+      place: 'St. Francis of Assisi Parish',
+      address: '5111 San Felipe Road, San Jose, CA 95135',
+      time: '11:30 AM',
+      timeNote: 'please arrive by 11:00',
       title: 'The ceremony',
-      who: 'Everyone',
       body:
-        'Please be in a seat by 12:45. We are starting on time, which will surprise both our families. About forty-five minutes, then photographs while everyone finds the bar.',
+        'The ceremony begins at 11:30 sharp, so please arrive 30 minutes early. The church has its own parking lot, with plenty of room.',
     },
     {
-      place: 'At the banquet',
+      place: 'Grand Harbor Restaurant',
+      address: '1492 Old Bayshore Highway, Burlingame, CA 94010',
       time: '5:30 PM',
-      timeNote: 'dinner called at 6:30',
-      title: 'Cocktails, then dinner',
-      who: 'Everyone',
+      timeNote: 'dinner at 6:30',
+      title: 'The reception',
       body:
-        'Drinks and something to eat from half past five. Then ten courses, a great many toasts, and dancing until they turn the lights on. We intend to be the last ones out.',
+        'Guests arrive from 5:30 PM, and dinner is served at 6:30 PM, with dancing afterwards. If you plan to drink, please plan to rideshare or carpool.',
     },
   ] satisfies Movement[],
 }
 
-export interface PhotoSlot {
-  /** When absent, the frame renders as a labelled placeholder. */
-  src?: { webp: string; jpg: string }
-  alt?: string
-  caption: string
+/* =====================================================================
+   THE PHOTOGRAPHS — the couple's own.
+
+   Each is a set of files in /assets/photos: `<file>-<width>.webp` at
+   each width listed (smallest first), and `<file>-<smallest>.jpg` for a
+   browser that cannot show WebP. They are web copies: resized, and with
+   the camera's metadata (date, device, any location) removed. Keep that
+   true of any photograph added here.
+
+   `width` and `height` are the picture's shape. The page uses them to
+   hold its space before the file arrives, and to set pictures of
+   different shapes side by side at one height.
+
+   WHERE EACH ONE GOES, AND WHY:
+   - `band`     after the schedule — the two of them, before the page
+                goes back to logistics.
+   - (the proposal pair lives with its question, in QA below)
+   - `invite`   directly above the RSVP form: she is looking back and
+                leading him on, which is the question the form asks.
+   ===================================================================== */
+export interface Photo {
+  file: string
+  widths: [number, ...number[]]
+  width: number
+  height: number
+  alt: string
 }
 
-export const PHOTOS: PhotoSlot[] = [
-  { caption: 'The tea set — photo to come' },
-  {
-    src: { webp: '/assets/portrait.webp?v=1', jpg: '/assets/portrait.jpg?v=1' },
-    alt: 'Ashley and Victor, arms wrapped together, her engagement ring on show',
-    caption: 'The one that started all this',
-  },
-  { caption: 'The banquet hall — photo to come' },
-]
+export const PHOTOS = {
+  band: [
+    {
+      file: 'garden-hands',
+      widths: [600, 1200],
+      width: 1200,
+      height: 1500,
+      alt: 'Ashley leading Victor by the hand across a garden lawn, looking back at him',
+    },
+    {
+      file: 'garden-wall',
+      widths: [800, 1600],
+      width: 1600,
+      height: 1067,
+      alt: 'Ashley and Victor on a staircase beside an ivy-covered brick wall, looking at each other',
+    },
+    {
+      file: 'garden-kiss',
+      widths: [600, 1200],
+      width: 1200,
+      height: 1500,
+      alt: 'Victor kissing Ashley’s forehead between two brick pillars, in sepia',
+    },
+  ] satisfies Photo[],
 
-export const WEAR = {
-  eyebrow: 'What to wear',
-  title: 'Garden formal',
-  intro:
-    'Long dresses or a good suit. Soft colours suit both the day and the photographs — sage, blush, dusty blue, cream.',
-  /* Four notes, each of which is a real thing a guest at THIS wedding
-     would otherwise get wrong. Generic dress-code copy is the thing to
-     avoid here. */
-  notes: [
-    'Please skip white and ivory. That one is Ashley’s.',
-    'If you can, avoid head-to-toe black. At a Chinese banquet it reads as mourning, and our grandmothers will notice.',
-    'There is grass between the car park and the church. Heels are survivable; a flat pair for the dancing is wiser.',
-    'May here is warm by day and properly cold the moment the sun goes down. Bring a layer you are happy to be photographed in.',
-  ],
+  invite: {
+    file: 'garden-path',
+    widths: [900, 1800],
+    width: 1800,
+    height: 1201,
+    alt: 'Ashley smiling back over her shoulder as she leads Victor through a garden',
+  } satisfies Photo,
 }
 
-export interface TravelItem {
-  label: string
-  title: string
-  body: string
-}
-
+/* WHERE TO STAY is one of the practical questions in KNOW: its answer
+   is a few words and then the live map of hotels (see STAY22 below).
+   There is no hotel block and no list of our own. The map itself is
+   Stay22's: each hotel's photo and price are theirs. These are the
+   words that go with the map. */
 export const TRAVEL = {
-  eyebrow: 'Getting there',
-  title: 'Flying, staying, parking',
-  intro: 'Most of the detail below is still being confirmed. It will be filled in here first.',
-  items: [
-    {
-      label: 'Flying in',
-      title: 'SFO, OAK or SJC',
-      body:
-        'All three airports work. Oakland is usually the shortest drive and the cheapest cab; San Francisco has the most flights. Give yourself an hour from any of them on a Saturday.',
-    },
-    {
-      label: 'Staying',
-      title: 'Hotel block — to be confirmed',
-      body:
-        'We are holding rooms at a hotel near the banquet and will put the booking link and the cut-off date here as soon as it is signed. If you would rather book your own, anywhere central will do.',
-    },
-    {
-      label: 'Getting between',
-      title: 'Parking and the shuttle',
-      body:
-        'There will be a shuttle between the church and the banquet so nobody has to think about driving after the toasts. Parking at both venues is to be confirmed.',
-    },
-  ] satisfies TravelItem[],
+  /* Says whose it is, because it is not ours and it leaves the page. */
+  note:
+    'The map, photos and prices come from Stay22, a hotel search service. Choosing a hotel there takes you to a booking site.',
+  frameTitle: 'Map of hotels near Grand Harbor Restaurant, with photos and prices',
 }
 
-export interface Question {
-  q: string
-  /** Answered separately, on purpose. They do not always match. */
-  first: string
-  second: string
+/* =====================================================================
+   THE LIVE HOTEL MAP — Stay22 (stay22.com), a free embedded map that
+   shows each nearby hotel's photo and its price for the wedding night.
+
+   `aid` is the account's affiliate ID (hub.stay22.com). With it empty,
+   the built site has no "Where should I stay?" question at all.
+
+   A Stay22 ID is an affiliate ID: bookings made through the map can pay
+   its owner a commission. If you take it, say so on the page.
+   ===================================================================== */
+export const STAY22 = {
+  aid: 'victoryeme',
+  /** What the map is centred on. Stay22's search does not recognise the
+   *  restaurant's own address, nor its coordinates (tried December 2026,
+   *  with this ID and with their demo one), so this is the hotel two
+   *  blocks down the same street. The star below still marks the
+   *  restaurant itself. */
+  centre: '1333 Old Bayshore Hwy, Burlingame, CA 94010',
+  /** The star: the reception, 1492 Old Bayshore Highway. */
+  pin: { lat: 37.5982445, lng: -122.3642964, name: 'Grand Harbor Restaurant', desc: 'The reception' },
+  /** Check-in is the wedding day; this many nights later is check-out. */
+  nights: 1,
 }
 
+/** A question is answered either by each of them, or by both together.
+ *  Either kind can carry photographs, shown under its answers. */
+export type Question = (
+  | { q: string; first: string; second: string }
+  | { q: string; both: string }
+) & { photos?: Photo[]; photosCaption?: string }
+
+/* THE COUPLE'S OWN QUESTIONS AND ANSWERS (given December 2026), reworded
+   to be short and quick: the facts and the jokes are theirs, the
+   trimming is editorial. `first` is Ashley and `second` is Victor, as in
+   NAMES; `both` is one answer from the two of them.
+
+   Kept short on purpose — two or three sentences at most. The one long
+   answer is Victor's account of the proposal, which is the story a
+   guest came for. */
 export const QA = {
   eyebrow: 'Q&A',
-  title: 'We answered these separately',
-  note:
-    'The answers below are placeholders — the real ones are still being written.',
+  title: 'Get to know us',
+  /** The label over an answer they gave together. */
+  bothLabel: `${NAMES.first} & ${NAMES.second}`,
   questions: [
     {
-      q: 'How did you two actually meet?',
-      first:
-        'A friend’s birthday in Oakland. He spent twenty minutes explaining a board game nobody wanted to play, and I thought: well, he commits.',
-      second:
-        'She says Oakland. It was Berkeley. I remember because I rehearsed what I was going to say on the walk over and then said none of it.',
-    },
-    {
-      q: 'What was your first impression?',
-      first:
-        'Kind, and far too confident about a restaurant recommendation that turned out to have closed in 2019.',
-      second:
-        'That she laughed at something I said before I had finished saying it. I have been chasing that ever since.',
+      q: 'How did you two meet?',
+      both:
+        'Online. We had a few mutuals, started messaging, and found out we had a lot in common. Then we met up, and the rest is history.',
     },
     {
       q: 'Who said it first?',
-      first: 'Me. In a car park. It was not planned and I would do it again.',
-      second:
-        'She did, and I said “thank you.” I will be hearing about that during the toasts.',
-    },
-    {
-      q: 'What was the first thing you cooked together?',
-      first:
-        'Bún bò Huế, from my mum’s instructions down the phone, which were mostly “you’ll know.”',
-      second:
-        'It took five hours and it is the best thing I have ever eaten. I have not been allowed to attempt it alone since.',
-    },
-    {
-      q: 'Tell us about the proposal.',
-      first:
-        'He carried the ring around for nine days waiting for the right moment. There wasn’t one, so he made one, on an ordinary Tuesday, at home.',
-      second:
-        'There was a plan. It involved a viewpoint and a sunset. I got four days in and asked her in the kitchen instead.',
-    },
-    {
-      q: 'Who is the better cook?',
-      first: 'Me.',
-      second: 'Her. It is not close. I am the better washer-up, which is a real job.',
+      both:
+        'Victor, technically, over text. Ashley said it out loud first. We were going through our first “rough patch.”',
     },
     {
       q: 'What do you argue about most?',
-      first:
-        'The thermostat, and whether a given object is rubbish or “might be useful.”',
-      second: 'The thermostat. There is no second thing.',
+      first: 'Listening ears not listening.',
+      second: 'Attention paying not attentioning.',
     },
     {
-      q: 'What are you most looking forward to?',
-      first:
-        'Standing in one room with every person who got us here. That has never once happened.',
-      second: 'The tea ceremony. My grandmother has been waiting a very long time.',
+      q: 'What was your best date?',
+      both:
+        'Year three. We rented the yellow GoCars and gave ourselves a tour of San Francisco. Pretty spontaneous, and a fun way to play tourist in a city we have been around our whole lives.',
+    },
+    {
+      q: 'What was your favorite trip together?',
+      both:
+        'Asia, hands down. In 2025 we visited the villages in China where Victor’s parents grew up, then Shanghai, Hangzhou and Japan. Hangzhou is where Victor proposed.',
+    },
+    {
+      q: 'How did the proposal go?',
+      first: 'I was so nervous I said “sure.”',
+      second:
+        'Couldn’t have gone better. Just kidding. I proposed at West Lake in Hangzhou on October 26, 2025. It is the city’s most famous lake: beautiful, and very Instagram-worthy. Probably hundreds of strangers were watching with their phones out. Ashley was so nervous she said “sure.”',
+      /* The moment itself, where the story is told. */
+      photos: [
+        {
+          file: 'proposal-ring',
+          widths: [800, 1600],
+          width: 1600,
+          height: 1200,
+          alt: 'Victor on one knee with the ring on a stone walkway at West Lake, Ashley smiling down at him, a pavilion on the water behind them',
+        },
+        {
+          file: 'proposal-hand',
+          widths: [600, 1200],
+          width: 1200,
+          height: 1600,
+          alt: 'Victor on one knee holding Ashley’s hand in front of the pavilion at West Lake',
+        },
+      ],
+      photosCaption: 'West Lake, Hangzhou · October 26, 2025',
+    },
+    {
+      q: 'Describe your other half in three words.',
+      first: 'Hardworking, simp, ADHD.',
+      second: 'Caring, open-minded, silly.',
+    },
+    {
+      q: 'What’s your other half’s most useless talent?',
+      first: 'He can clap obnoxiously loud.',
+      second: 'She knows every lyric after a few listens.',
     },
   ] satisfies Question[],
 }
@@ -231,6 +293,9 @@ export const QA = {
 export interface Faq {
   q: string
   a: string
+  /** Shows the live map of hotels under the answer. The question is
+   *  left out altogether when there is no map to show (see STAY22). */
+  hotels?: true
 }
 
 export const KNOW = {
@@ -250,20 +315,25 @@ export const KNOW = {
       a: 'Yes, and there will be somewhere for them to nap through the toasts. Tell us in your RSVP if you are bringing them so we can seat you near a door.',
     },
     {
-      q: 'What time should I actually arrive?',
-      a: 'Half past twelve for the church. Seated by a quarter to one means you see the whole thing rather than the back of it.',
+      q: 'What time should I arrive?',
+      a: 'Please arrive at the church by 11:00 AM. The ceremony begins at 11:30 sharp.',
     },
     {
-      q: 'Am I invited to the tea ceremony?',
-      a: 'It is family and wedding party only — it happens at the house and there is not room for everyone. Your invitation will say. Nobody is missing the main event.',
+      q: 'How far apart are the church and the restaurant?',
+      a: 'About 45 miles: the church is in San Jose and the restaurant is in Burlingame. Allow about an hour to drive. There is no shuttle, so please plan your own way there.',
+    },
+    {
+      q: 'Where should I stay?',
+      a: 'Near the reception is easiest. The map shows hotels around Grand Harbor Restaurant, each with a photo and its price for Saturday night; the star marks the restaurant, and you can change the dates if you are staying longer. Please use it as a reference only, and book online yourself.',
+      hotels: true,
     },
     {
       q: 'Where do I park?',
-      a: 'To be confirmed at both venues, and it will be posted here first. There will be a shuttle between the church and the banquet either way.',
+      a: 'The church has its own parking lot, with plenty of room. For the reception, please plan to rideshare or carpool if you plan to drink.',
     },
     {
       q: 'I have a dietary restriction.',
-      a: 'Note it in your RSVP. The banquet will have vegetarian and gluten-free courses, and we would rather ask you than guess.',
+      a: 'Note it in your RSVP. The dinner will have vegetarian and gluten-free courses, and we would rather ask you than guess.',
     },
     {
       q: 'Can I post photos?',

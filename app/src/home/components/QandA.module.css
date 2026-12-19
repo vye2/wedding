@@ -1,9 +1,5 @@
 .section { padding: var(--step) 0 calc(var(--step) * 1.1); }
 
-/* Said plainly, because a guest could otherwise take invented answers
-   about the couple's relationship for fact. */
-.note { font-style: italic; color: var(--thread); }
-
 .list {
   list-style: none;
   margin: 0;
@@ -28,6 +24,9 @@
   font-weight: 400;
   font-size: clamp(1.35rem, 3.4vw, 1.75rem);
   line-height: 1.3;
+  /* A question that runs to two lines splits evenly, and never leaves
+     its last word alone on the second. */
+  text-wrap: balance;
   color: var(--ink);
 }
 
@@ -53,6 +52,22 @@
    the pair read as a conversation rather than a comparison. */
 .answer[data-side="second"] { margin-top: clamp(2rem, 5vw, 3.4rem); }
 
+/* An answer from both of them sits ON the thread, centred under its
+   question, with paper behind it — one block for one shared voice. Its
+   ring hangs just above it, on the line. */
+.answer[data-side="both"] {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: 31rem;
+  margin-top: 0.9rem;
+  padding: 0.5rem 1.2rem 0.3rem;
+  text-align: center;
+  background: var(--ivory);
+}
+.answer[data-side="both"] .who { text-indent: 0.3em; }
+/* Centred lines split evenly, with no last word left on its own. */
+.answer[data-side="both"] .text { text-wrap: balance; }
+
 /* Where this answer knots onto the thread. A small open ring rather than
    the schedule's filled diamond: the schedule marks a moment, this marks
    a voice joining. */
@@ -66,6 +81,7 @@
 }
 .answer[data-side="first"] .knot { right: calc((var(--qa-gap) / -2) - 3.5px); }
 .answer[data-side="second"] .knot { left: calc((var(--qa-gap) / -2) - 3.5px); }
+.answer[data-side="both"] .knot { top: -0.9rem; left: calc(50% - 3.5px); }
 
 .who {
   font-family: var(--font-body);
@@ -85,6 +101,40 @@
   color: var(--ink-read);
 }
 
+/* ---- Photographs under a question ----
+   Centred on the thread, with paper behind the caption so the line
+   passes behind the block and not through its words. */
+.photos {
+  max-width: 47rem;
+  margin: clamp(2rem, 5vw, 3rem) auto 0;
+  background: var(--ivory);
+}
+
+.shots { display: flex; gap: clamp(0.5rem, 1.2vw, 0.9rem); }
+
+/* A share of the row equal to the picture's own proportions, which is
+   what brings pictures of different shapes to one height. */
+.shot { flex: var(--ratio) 1 0; min-width: 0; }
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  background: linear-gradient(150deg, #f7e9ec, #eef0e6 55%, #e6ecdd);
+}
+
+/* Where and when. Information, so the utility face. */
+.caption {
+  padding: 0.75rem 0 0.2rem;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--muted);
+}
+
 /* ============================ PHONES ============================
    KEEP LAST. The thread is at the left edge, so the two sides collapse
    into a stack. The stagger goes with them — vertical order alone
@@ -101,21 +151,38 @@
   .answers { display: block; }
 
   .answer[data-side="first"],
-  .answer[data-side="second"] {
+  .answer[data-side="second"],
+  .answer[data-side="both"] {
     grid-column: auto;
+    max-width: none;
     text-align: left;
     padding: 0;
     margin-top: 0;
+    background: none;
   }
   .answer[data-side="second"] { margin-top: 2rem; }
-  .answer[data-side="first"] .who { text-indent: 0; }
+  .answer[data-side="first"] .who,
+  .answer[data-side="both"] .who { text-indent: 0; }
+
+  .photos { max-width: none; margin-left: 0; background: none; }
+  .caption { text-align: left; }
 
   /* Both knots now sit on the single left-hand thread. .wrap pads its
      content to `--thread-x + 1.35rem`, so from an answer's own left edge
      the thread is a flat 1.35rem back — no need to know --thread-x here. */
   .answer[data-side="first"] .knot,
-  .answer[data-side="second"] .knot {
+  .answer[data-side="second"] .knot,
+  .answer[data-side="both"] .knot {
+    top: 0.42rem;
     right: auto;
     left: calc(-1.35rem - 3.5px);
   }
+}
+
+/* ---- Phones ----
+   Side by side, two pictures would each be too small to see. One above
+   the other, each the full width. */
+@media (max-width: 36rem) {
+  .shots { flex-direction: column; }
+  .shot { flex: none; }
 }

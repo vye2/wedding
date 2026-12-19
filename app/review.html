@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Review · wording options</title>
+
+  <!-- A WORKING PAGE, NOT A PUBLISHED ONE.
+
+       This is the main page with a panel beside it for trying different
+       wording. It runs under `npm run dev` at /app/review.html and is
+       deliberately NOT one of the build inputs in vite.config.ts, so it
+       never reaches guests. -->
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+
+  <!-- Ms Claudy, the names: Calamar Studio's font, installed free for
+       personal use, served from /assets/fonts/ms-claudy.otf. Monsieur La
+       Doulaise is still requested from Google Fonts below as the stand-in
+       while it loads or if it ever fails. The face is declared here, not in
+       the stylesheets, so the no-JavaScript block can use it too. -->
+  <link rel="preload" href="/assets/fonts/ms-claudy.otf?v=1" as="font" type="font/otf" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Ms Claudy';
+      src: url('/assets/fonts/ms-claudy.otf?v=1') format('opentype');
+      font-display: swap;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- The main page's own three faces, exactly as app/home.html asks for them. -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Monsieur+La+Doulaise&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="./src/review/main.tsx"></script>
+</body>
+</html>

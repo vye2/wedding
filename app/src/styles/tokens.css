@@ -52,7 +52,7 @@
      Both families' weddings are red: the áo dài, the lì xì and hóngbāo,
      the banquet hall. And the red thread — the one that ties two people
      who are meant to meet, and tangles but never breaks — is the main
-     page's structural spine: it knots under the names, runs down the
+     page's structural spine: it runs from under the names down the
      schedule, and separates Ashley's answers from Victor's in the Q&A.
 
      It is a HAIRLINE COLOUR. Thread, knots, and the odd small mark. It
@@ -73,7 +73,10 @@
 
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+  /* Ms Claudy is declared in each page's HTML (it is served from
+     /assets/fonts, not Google Fonts); Monsieur La Doulaise stands in while
+     it loads or if it fails. */
+  --font-script: 'Ms Claudy', 'Monsieur La Doulaise', 'Cormorant Garamond', cursive;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);

@@ -5,7 +5,7 @@ import s from './TopNav.module.css'
 /* A quiet bar that only asserts itself once you've left the hero.
 
    The labels are the same words as the section eyebrows, so clicking
-   "What to wear" lands on something headed "What to wear". No scroll-spy
+   "Good to know" lands on something headed "Good to know". No scroll-spy
    highlighting: on a page this short it's a lot of machinery to tell
    someone what they can already see. */
 export function TopNav() {

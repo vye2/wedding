@@ -123,11 +123,18 @@
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0.2cqw 1.6cqw rgba(0, 0, 0, 0.5);
 }
 
+/* Monsieur La Doulaise: large capitals, very small lowercase. The size is
+   set by the small letters, which have to be readable, so it is larger
+   than a rounder script would need. The capitals' flourishes reach
+   outside the line, and the top margin is the room for that. */
 .names {
-  margin: 0; font-family: var(--font-script); font-weight: 400;
-  font-size: 6cqw; line-height: 1.02; color: var(--ink);
+  margin: 1.2cqw 0 0; font-family: var(--font-script); font-weight: 400;
+  font-size: 9.6cqw; line-height: 1.02; color: var(--ink);
 }
-.amp { color: var(--ink); padding: 0 0.03em; }   /* same ink as the names */
+/* Same ink as the names. The capital that FOLLOWS the "&" opens with a
+   stroke that reaches a long way back to the left (the A most of all), so
+   the room goes on that side. */
+.amp { color: var(--ink); padding: 0 0.14em 0 0.04em; }
 
 /* A hairline gold rule with a small centre diamond. */
 .rule {
@@ -248,7 +255,7 @@
      phone card is ~390px where a monitor's is ~620px, so the scale that reads
      well on a desktop comes out around a third too small here. The text block
      takes only what it needs, so there's room to correct it. */
-  .names  { font-size: 9cqw; }
+  .names  { font-size: 13.5cqw; margin-top: 2cqw; }
   .date   { font-size: 6.5cqw; }
   .follow { font-size: 4cqw; margin-top: 2.2cqw; }
 }

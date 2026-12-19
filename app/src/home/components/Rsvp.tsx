@@ -18,7 +18,7 @@ type StepState = 'upcoming' | 'open' | 'done'
    THE RSVP — the one place this page asks for something back.
 
    It sits after the practical questions on purpose: by here a guest
-   knows where, when, what to wear and whether the children can come, so
+   knows where, when, where to stay and whether the children can come, so
    the reply they send is an informed one.
 
    NUMBERED STEPS, ALL VISIBLE FROM THE START. The first version showed

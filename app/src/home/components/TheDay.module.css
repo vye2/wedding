@@ -1,40 +1,43 @@
 .section { padding: var(--step) 0; }
 
+/* The two cards share one row, split at the thread: two equal columns
+   with the line running down the gap between them. */
 .list {
+  /* Named once so the knots can be placed exactly halfway into it — the
+     gap's centre line IS the thread. */
+  --day-gap: clamp(2.5rem, 6vw, 4.5rem);
+
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(2.5rem, 6vw, 4.5rem);
-}
-
-/* Each movement is a half-width card on one side of the thread. The grid
-   is two equal columns split at the thread, so a card can be dropped into
-   either without any per-card maths. */
-.item {
-  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: clamp(2.5rem, 6vw, 4.5rem);
+  column-gap: var(--day-gap);
+  row-gap: clamp(2.5rem, 6vw, 4.5rem);
+  align-items: start;
 }
 
-.item > .card { grid-column: 1; text-align: right; }
-.item:nth-child(even) > .card { grid-column: 2; text-align: left; }
+/* Each card is set TOWARDS the thread: the one on the left ranged right,
+   the one on the right ranged left, so the two read as a pair about the
+   line, like the answers in the Q&A. */
+.item { position: relative; }
+.item:nth-child(odd) { text-align: right; }
+.item:nth-child(even) { text-align: left; }
 
-/* The knot where this movement attaches to the thread. A small filled
-   diamond, echoing the gold one on the save-the-date's card — same
-   vocabulary, different thread. */
+/* The knot where a card attaches to the thread. A small filled diamond,
+   echoing the gold one on the save-the-date's card — same vocabulary,
+   different thread. The two cards' knots land on the same point of the
+   line, so the pair is tied on at one place. */
 .knot {
   position: absolute;
   top: 0.55rem;
-  left: var(--thread-x);
   width: 7px; height: 7px;
-  transform: translate(-50%, 0) rotate(45deg);
   background: var(--thread);
   /* A ring of paper so the thread appears to pass behind the knot. */
   box-shadow: 0 0 0 4px var(--ivory);
 }
+.item:nth-child(odd) .knot { right: calc(var(--day-gap) / -2); transform: translate(50%, 0) rotate(45deg); }
+.item:nth-child(even) .knot { left: calc(var(--day-gap) / -2); transform: translate(-50%, 0) rotate(45deg); }
 
 .place {
   font-family: var(--font-display);
@@ -43,6 +46,15 @@
   font-size: clamp(1.5rem, 3.6vw, 1.95rem);
   line-height: 1.1;
   color: var(--sage-700);
+}
+
+/* Where it is, exactly. Information, so the utility face. */
+.address {
+  margin-top: 0.45rem;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 /* The time is data, so it's set in the utility face — the page's rule is
@@ -81,18 +93,6 @@
   color: var(--ink);
 }
 
-/* Who it's for, said plainly — this is the line that stops someone
-   turning up at the house at ten by mistake. */
-.who {
-  margin-top: 0.3rem;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 .body {
   margin-top: 0.9rem;
   font-family: var(--font-display);
@@ -101,17 +101,44 @@
   color: var(--ink-read);
 }
 
-/* ============================ PHONES ============================
-   KEEP LAST. The thread moves to the left edge, so the two-column split
-   collapses and every card sits to its right, left-aligned. */
+/* Opens the venue in a map. Sage and underlined, like every other link
+   that leaves the page; padded so it is an easy thing to tap. */
+.map {
+  display: inline-block;
+  margin-top: 0.7rem;
+  padding: 0.55rem 0;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sage-700);
+  text-decoration: underline;
+  text-decoration-color: var(--sage-500);
+  text-underline-offset: 5px;
+  transition: color 0.2s var(--ease-soft);
+}
+.map:hover { color: var(--ink); }
+
+/* ============================ NARROW ============================
+   KEEP LAST. The thread moves to the left edge, so the pair becomes a
+   stack: the ceremony, then the reception, each to the right of the
+   line and ranged left. */
 @media (max-width: 62rem) {
-  .item { display: block; }
-  .item > .card,
-  .item:nth-child(even) > .card { grid-column: auto; text-align: left; }
+  .list { grid-template-columns: 1fr; }
+
+  .item:nth-child(odd),
+  .item:nth-child(even) { text-align: left; }
   .time,
   .item:nth-child(even) .time { align-items: flex-start; }
 
   /* .wrap pads its content to `--thread-x + 1.35rem`, so from the item's
      own left edge the thread is a flat 1.35rem back. */
-  .knot { top: 0.45rem; left: -1.35rem; }
+  .item:nth-child(odd) .knot,
+  .item:nth-child(even) .knot {
+    top: 0.45rem;
+    right: auto;
+    left: -1.35rem;
+    transform: translate(-50%, 0) rotate(45deg);
+  }
 }

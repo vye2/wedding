@@ -9,8 +9,9 @@ source lives in **`app/`**; `npm run build` compiles both pages and puts the
 results back in the repo root, because Pages serves this repo's root directly.
 
 - **`wedding/index.html`** — the main page, served at
-  **`ashleyhuynh.victorye.me/wedding`**. The schedule, what to wear, getting
-  there, a Q&A with the two of them, the practical questions, and the RSVP.
+  **`ashleyhuynh.victorye.me/wedding`**. The schedule,
+  photographs, a Q&A with the two of them, the practical questions, and
+  the RSVP.
 - **`save-the-date.html`** — one non-scrolling screen: an envelope that opens.
 
 Both are **generated**. Edit `app/`, run `npm run build`, commit the output.
@@ -19,8 +20,9 @@ The root **`index.html`** is the exception: a hand-written redirect to
 `/wedding/`, so the bare domain still lands somewhere. The build never touches
 it.
 
-> ⚠️ **Placeholder content.** The venues are unnamed, the times are close but
-> unconfirmed, and the Q&A answers are invented — see the warning below before
+> ⚠️ **Some content is still placeholder.** The schedule, the two venues and
+> the photographs are real, and so is the Q&A. A few
+> FAQ answers are unconfirmed — see the warning below before
 > this goes anywhere near a guest. The guest list in `app/src/home/guests.ts` is
 > sample names too. No real guest data, emails, or phone numbers are in this
 > repo **yet** — the real guest list will be, once you put it there, and it
@@ -34,6 +36,8 @@ it.
 ├── app/
 │   ├── home.html                 # main page: HTML shell + <noscript> fallback
 │   ├── index.html                # save-the-date: HTML shell + <noscript> card
+│   ├── review.html               # DEV ONLY: the main page beside a panel for trying
+│   │                             #   other wording. Never built.
 │   └── src/
 │       ├── config.ts             # names, wedding date, portrait — shared by both pages
 │       ├── main.tsx              # save-the-date mount point
@@ -47,11 +51,15 @@ it.
 │       │   ├── content.ts        # EVERY WORD on the main page, in one file
 │       │   ├── guests.ts         # THE GUEST LIST: name → seats. Sample data — replace it
 │       │   ├── sendRsvp.ts       # emails a reply via Web3Forms; the access key goes here
+│       │   ├── stay22.ts         # builds the address of the live hotel map (Stay22)
 │       │   ├── Home.tsx          # section order
 │       │   ├── useReveal.ts      # one observer for the whole page
-│       │   └── components/       # TopNav, Hero, Knot, TheDay, PhotoBand, Wear,
-│       │                         #   Travel, QandA, GoodToKnow, Rsvp, NameSearch,
+│       │   └── components/       # TopNav, Hero, TheDay, Photo, PhotoBand,
+│       │                         #   QandA, GoodToKnow, PhotoLead, Rsvp, NameSearch,
 │       │                         #   Gifts, SiteFooter
+│       │
+│       ├── review/               # ---- DEV ONLY: /app/review.html (`npm run dev`) ----
+│       │                         #   options.ts (the wording options), Review.tsx
 │       │
 │       └── styles/
 │           ├── tokens.css        # THE PALETTE + reduced-motion base (shared)
@@ -66,6 +74,9 @@ it.
 ├── wedding/index.html            # ← app/home.html   (served at /wedding)
 ├── save-the-date.html            # ← app/index.html
 ├── assets/std/                   # hashed JS + CSS for both pages
+│
+├── assets/photos/                # the couple's photographs for the main page: web
+│                                 #   copies, hand-placed here (not build output)
 │
 ├── assets/
 │   ├── favicon.svg      # "A&V" monogram, on-palette
@@ -86,20 +97,20 @@ it.
 Built around **one red thread**. In both families' folklore the red thread ties
 two people who are meant to meet; it tangles but never breaks. It's also a
 *line*, which makes it a layout device, and it is the only thing on the page
-allowed to be loud. It knots under the names in the hero, runs down the spine of
+allowed to be loud. It runs from under the names in the hero down the spine of
 the schedule, becomes **the line between Ashley's answers and Victor's in the
-Q&A**, and is tied off in the footer.
+Q&A**, and ends at the two names in the footer.
 
 The sections, in the order a guest needs them:
 
 | Section | What it does |
 | --- | --- |
-| Hero | The date, the names, the bow being tied, the shape of the day in one sentence — and an **RSVP** button that goes straight to the form |
-| The day | Organised by **place** — at the house / at the church / at the banquet — because "where am I meant to be" is the real question, not "what happens at one o'clock" |
-| What to wear | Garden formal, plus the four specific things a guest at *this* wedding would otherwise get wrong |
-| Getting there | Airports, the hotel block, parking and the shuttle |
-| **Q&A** | Eight questions the two of them answered **separately**, on opposite sides of the thread. The answers often disagree — the layout is what makes that legible |
-| Good to know | The practical FAQ. Native `<details>`, so it works before the JavaScript loads |
+| Hero | The date, the two names in script (side by side, or one above the other on a phone), the shape of the day in one sentence — and an **RSVP** button that goes straight to the form |
+| The day | Organised by **place** — the church, then the restaurant — because "where am I meant to be" is the real question. Each has its address and an "Open in Maps" link; there is no map drawn on the page. The two sit **side by side** on a wide screen, the ceremony left of the thread and the reception right, and stack on a narrow one. The tea ceremony is deliberately absent: it is for the two families only |
+| Photographs | Three from the engagement shoot, whole and side by side at one height (see [Photographs](#photographs)) |
+| **Q&A** | Eight questions about the two of them. Some they answered **one each**, on opposite sides of the thread (Ashley left, Victor right); some they answered **together**, in one block centred on the thread. The proposal question carries the two photographs of it |
+| Good to know | The practical FAQ. Native `<details>`, so it works before the JavaScript loads. Parking, rides and the drive between the venues live here and in the schedule. **"Where should I stay?"** is one of these questions: its answer opens onto a live map of the hotels around the reception, each with a photo and its price for the wedding night (Stay22, see below), offered as a reference only. The map loads only when the question is opened |
+| A photograph | One more, directly above the form |
 | **RSVP** | A reply card in numbered steps. Find your invitation, and it offers exactly the seats saved for it — see [RSVP](#rsvp) |
 | Gifts | Short, and in their own voice |
 
@@ -192,13 +203,36 @@ Two things are worth knowing before editing:
   are decided by source order. Put them anywhere else and they silently lose
   about half their declarations.
 
-## ⚠️ Everything on the main page is placeholder
+## ⚠️ What on the main page is still placeholder
 
-The relationship in the Q&A is **invented**, the times are close but
-unconfirmed, and no venue is named. The page says so wherever a guest could be
-misled — the Q&A carries *"the answers below are placeholders"*, the schedule
-says the venues are being confirmed, and the footer says details will appear
-there first. **Keep those lines until the real content replaces them.**
+**Real:** the schedule (ceremony 11:30 AM at St. Francis of Assisi Parish, San
+Jose; reception 5:30 PM at Grand Harbor Restaurant, Burlingame), and the
+photographs. The "about 45 miles, about an hour" between the venues is
+an estimate from the two addresses — check it against a map. The Q&A is the
+couple's own questions and answers (given December 2026), reworded to be short.
+
+**Not real yet:** a few FAQ answers are unconfirmed (a nap
+room for children, vegetarian and gluten-free courses, phones away during the
+vows), and so is the registry. The footer still says details are being
+confirmed.
+
+**Deliberately absent:** the tea ceremony (it is for the two families only), a
+dress-code section, a "getting around" card, and a separate "Where to stay"
+section — the couple took those out.
+
+**One third-party frame on the page.** It loads only when its question is opened, and is
+sandboxed so it can open a new tab but never move this page:
+
+- **The live map of hotel prices**, from [Stay22](https://www.stay22.com/): each
+  nearby hotel's photo and its price for the wedding night. It runs on the
+  account ID in `STAY22.aid` (from <https://hub.stay22.com>); clear that and the
+  built site has no "Where should I stay?" question.
+  Stay22 does not recognise the
+  restaurant's own address or coordinates, so the map is centred on the hotel
+  two blocks down the street (`STAY22.centre`) and a star marks the restaurant.
+  A Stay22 ID is an affiliate ID — bookings made through the map can pay its
+  owner a commission. If you take it, say so on the page. The page tells guests
+  to treat the prices as a reference and book online themselves.
 
 To fill it in, open **`app/src/home/content.ts`**. Every word on the page is in
 that one file:
@@ -207,12 +241,39 @@ that one file:
 | --- | --- |
 | `NAMES` | Which name goes first |
 | `HERO` | The one-sentence shape of the day |
-| `DAY.movements` | The three places, their times, and what happens at each |
-| `PHOTOS` | Three frames. Give one a `src` and it fills; leave it out and it renders as a labelled placeholder |
-| `WEAR` | Dress code, plus the four specific notes |
-| `TRAVEL.items` | Flying in, staying, getting between |
-| `QA.questions` | `{ q, first, second }` — the question, then each of their answers |
+| `DAY.movements` | The two venues: name, address, time, and what a guest needs to know |
+| `PHOTOS` | The photographs: `band` (the three after the schedule) and `invite` (the one above the RSVP form). See [Photographs](#photographs) |
+| `TRAVEL` | The line under the live hotel map, and the map's name for screen readers. The answer above the map is the `hotels: true` item in `KNOW.items`. There is no hotel list of our own |
+| `STAY22` | The live hotel map's settings: your Stay22 ID, where it is centred, how many nights |
+| `QA.questions` | Either `{ q, first, second }` — the question, then Ashley's answer and Victor's — or `{ q, both }` for one answer from the two of them. Either can add `photos` (and a `photosCaption`), shown under its answers |
 | `KNOW.items` | The practical FAQ |
+
+### Photographs
+
+The couple's own, in **`assets/photos/`**. Where each one goes:
+
+| Photograph | Where | Why there |
+| --- | --- | --- |
+| `garden-hands`, `garden-wall`, `garden-kiss` | A band after the schedule | The two of them, before the page goes back to logistics |
+| `proposal-ring`, `proposal-hand` | In the Q&A, under "How did the proposal go?" | The moment, beside the telling of it |
+| `garden-path` | Directly above the RSVP form | She is looking back and leading him on — the question the form asks |
+
+Each photograph is a set of files: `<name>-<width>.webp` at two widths (the
+page picks whichever fits the screen) and `<name>-<smaller width>.jpg` for a
+browser that cannot show WebP. They are **web copies**: resized from the
+originals to at most 1800px wide, and with the camera's metadata — date, device
+and any location — removed. Keep that true of anything added here; a phone
+photo published as it comes off the phone can carry where it was taken.
+
+To add or swap one: export it the same way, put the files in `assets/photos/`,
+and describe it in `content.ts` (`file`, `widths`, its `width` and `height`, and
+`alt` — what is in the picture, for someone who cannot see it). Pictures keep
+their own shapes: a row of them is laid out at one height, never cropped to a
+grid. If a file is replaced under the same name, raise `VERSION` in
+`components/Photo.tsx` so browsers fetch the new one.
+
+The save-the-date's portrait is separate (`assets/portrait*`, see Credits) and
+is no longer shown on the main page.
 | `GIFTS` | Registry note |
 
 The date is **not** in that file. It comes from `app/src/config.ts` — the same
@@ -235,8 +296,16 @@ The palette lives in **`app/src/styles/tokens.css`** and is the source of truth
 for both pages. Sage + blush as locked, plus `--thread` — see the note above,
 and the long comment where it's declared. If you add styles, use the variables.
 
-Fonts (Cormorant Garamond, Inter, Great Vibes) load via Google Fonts `<link>`
-tags in each page's HTML shell.
+Cormorant Garamond and Inter load via Google Fonts `<link>` tags in each page's
+HTML shell. The names are set in **Ms Claudy**, which is not a Google font: its
+file is `assets/fonts/ms-claudy.otf`, declared with `@font-face` (and preloaded)
+in the `<head>` of `app/home.html`, `app/index.html` and `app/review.html`.
+Monsieur La Doulaise, the previous script, is still requested from Google Fonts
+and stands in while Ms Claudy loads or if it fails. The script is named in
+`--font-script` in `tokens.css` and in each page's `<noscript>` block. Its
+flourishes reach well outside the line box, so check the notes on `.names` in
+`Hero.module.css` (main page) and `Letter.module.css` (save-the-date) before
+changing the face or the sizes.
 
 ## Preview locally
 
@@ -417,8 +486,6 @@ On the main page:
   right.
 - Scroll reveals are one `IntersectionObserver` for the page, and reduced motion
   skips it entirely rather than animating at 0.001ms.
-- The hero's knot is the page's only orchestrated moment. Under reduced motion
-  it is simply already tied — the animation is removed, not shortened to a flash.
 
 On the save-the-date specifically:
 
@@ -438,6 +505,9 @@ On the save-the-date specifically:
 
 ## Credits
 
+- **Ms Claudy** (`assets/fonts/ms-claudy.otf`), the font of the couple's
+  names — by Oksana Petrenko, Calamar Studio (calamarstudio.com). Installed
+  free for personal use.
 - **Portrait** — the couple's own engagement photo, in two crops. `assets/portrait`
   (square, from a 4480px original) is used on landscape screens, where it bleeds to
   the card's edges; `assets/portrait-tall` (3:4, from a 4480×5974 original) is used

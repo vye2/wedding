@@ -147,8 +147,8 @@ a { color: inherit; }
 }
 
 /* ---- Scroll reveal ----
-   Deliberately small: 12px and a fade. The page has one orchestrated
-   moment (the knot tying itself in the hero) and this is not it. */
+   Deliberately small: 12px and a fade, so the page is read and not
+   watched. */
 [data-reveal] {
   opacity: 0;
   transform: translateY(12px);

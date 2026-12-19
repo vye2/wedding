@@ -1,5 +1,4 @@
 import { DATE_LINE, HERO, NAMES } from '../content'
-import { Knot } from './Knot'
 import s from './Hero.module.css'
 
 /* =====================================================================
@@ -7,9 +6,9 @@ import s from './Hero.module.css'
 
    The save-the-date already delivers the photograph and the countdown;
    repeating either here would be a rerun. What this page opens with
-   instead is the shape of the day, in one sentence, under the knot being
-   tied. A guest who reads nothing else knows there are three parts to
-   the Saturday.
+   instead is the two names, large, and the shape of the day in one
+   sentence under them. A guest who reads nothing else knows there are
+   two parts to the Saturday.
    ===================================================================== */
 export function Hero() {
   return (
@@ -17,13 +16,15 @@ export function Hero() {
       <div className={`wrap ${s.inner}`}>
         <p className={s.date}>{DATE_LINE}</p>
 
+        {/* Each name is its own piece so a phone can set them on separate
+            lines (see the stylesheet). The spaces are real ones, so the
+            heading reads "Ashley & Victor" to a screen reader and when
+            copied, whatever the layout does. */}
         <h1 className={s.names}>
-          {NAMES.first}
-          <span className={s.amp}>&amp;</span>
-          {NAMES.second}
+          <span className={s.name}>{NAMES.first}</span>{' '}
+          <span className={s.amp}>&amp;</span>{' '}
+          <span className={s.name}>{NAMES.second}</span>
         </h1>
-
-        <Knot animate className={s.knotMark} />
 
         <p className={s.line}>{HERO.line}</p>
         <p className={s.sub}>{HERO.sub}</p>

@@ -1,0 +1,27 @@
+/* No padding of its own: the section above ends with a step of space and
+   the RSVP below begins with one, and the picture sits between them. */
+.section { padding: 0; }
+
+.plate {
+  overflow: hidden;
+  border-radius: 2px;
+  background: linear-gradient(150deg, #f7e9ec, #eef0e6 55%, #e6ecdd);
+}
+
+/* Shown a little wider than it was taken, so on a large screen it is a
+   band and not a wall. The crop comes off the top and bottom, weighted
+   to keep both their heads: the picture's interest is its upper half. */
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+/* ============================ NARROW ============================
+   KEEP LAST. On a phone the picture is small enough to be shown whole. */
+@media (max-width: 62rem) {
+  .img { aspect-ratio: auto; }
+}

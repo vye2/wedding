@@ -60,7 +60,7 @@
 
 /* The one link off this page. It reads as a sibling of the section
    links, not as a call to action — the red underline is enough to say
-   "this goes somewhere else" without competing with the knot below it. */
+   "this goes somewhere else" without competing with the names below it. */
 .aside {
   flex: none;
   border-bottom: 1px solid var(--thread-soft);

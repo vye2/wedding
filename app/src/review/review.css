@@ -1,0 +1,247 @@
+/* =====================================================================
+   REVIEW ONLY — the panel beside the page.
+
+   Plain, global, and prefixed `rv-`. It is a tool, not part of the
+   wedding: it should look like something laid OVER the design rather
+   than something that belongs to it, so nobody mistakes a control here
+   for a thing guests will see. White, the utility face, no thread.
+   ===================================================================== */
+
+:root { --rv-panel: 25rem; }
+
+/* The page keeps its own layout and simply gives up the panel's width.
+   Its breakpoints still answer to the window, so "hide" is the honest
+   way to see the page at full width. */
+.rv-stage[data-panel="true"] { margin-right: var(--rv-panel); }
+
+/* Scroll reveal is switched off here. It is wired once, at load, to the
+   elements that exist then — and changing a card's wording can replace
+   the element, which would leave the new one waiting forever for a
+   reveal that already happened. */
+.rv-stage [data-reveal] { opacity: 1; transform: none; transition: none; }
+
+.rv-panel,
+.rv-reopen {
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #2b2925;
+}
+
+.rv-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 100;
+  width: var(--rv-panel);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-left: 1px solid #d9d3c8;
+  box-shadow: -18px 0 40px -30px rgba(40, 36, 30, 0.5);
+}
+
+.rv-head { padding: 1rem 1.1rem 0.9rem; border-bottom: 1px solid #e7e0d6; }
+.rv-headRow { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+
+.rv-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rv-lede { margin: 0.35rem 0 0; color: #6f6a62; }
+
+.rv-label,
+.rv-slotName {
+  margin: 0.9rem 0 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6f6a62;
+}
+
+.rv-hint { margin: 0.55rem 0 0; color: #6f6a62; }
+.rv-list .rv-hint { margin: 0.9rem 0 0.7rem; }
+
+.rv-voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+
+.rv-voice,
+.rv-quiet,
+.rv-primary {
+  font: inherit;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.rv-voice {
+  padding: 0.5rem 0.4rem;
+  border: 1px solid #c9c2b5;
+  background: #faf8f4;
+  color: #2b2925;
+}
+.rv-voice:hover { background: #f0ece4; border-color: #9a9284; }
+
+.rv-quiet {
+  padding: 0.35rem 0.6rem;
+  border: 0;
+  background: none;
+  color: #50633f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rv-primary {
+  padding: 0.6rem 1rem;
+  border: 0;
+  background: #50633f;
+  color: #fff;
+}
+.rv-primary:hover { background: #3d3a36; }
+
+/* ---- The list of sections ---- */
+.rv-list {
+  position: relative;   /* so a section's offsetTop is measured from here */
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 1.1rem 1.5rem;
+}
+
+.rv-section { padding: 0.2rem 0 1rem; border-bottom: 1px solid #e7e0d6; }
+
+.rv-sectionTitle { margin: 0; }
+.rv-sectionTitle button {
+  width: 100%;
+  padding: 0.85rem 0 0.2rem;
+  border: 0;
+  background: none;
+  /* Named, not inherited: the page gives every heading the serif. */
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  color: #2b2925;
+  cursor: pointer;
+}
+.rv-sectionTitle button:hover { color: #50633f; }
+
+/* The section the page is showing. */
+.rv-section[data-active="true"] .rv-sectionTitle button { color: #50633f; }
+.rv-section[data-active="true"] .rv-sectionTitle button::after {
+  content: "on screen";
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 99px;
+  background: #e6ece0;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  vertical-align: 0.1em;
+}
+
+.rv-choices { display: grid; gap: 0.35rem; }
+
+.rv-choice { position: relative; display: block; cursor: pointer; }
+
+.rv-choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rv-choiceBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #ddd6ca;
+  border-radius: 6px;
+  background: #fff;
+}
+.rv-choice:hover .rv-choiceBox { border-color: #9a9284; }
+
+.rv-choice input:checked + .rv-choiceBox {
+  border-color: #50633f;
+  background: #f3f6f0;
+  box-shadow: inset 0 0 0 1px #50633f;
+}
+
+.rv-choice input:focus-visible + .rv-choiceBox { outline: 2px solid #50633f; outline-offset: 2px; }
+
+.rv-letter {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: #efeae1;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #5c574f;
+}
+.rv-choice input:checked + .rv-choiceBox .rv-letter { background: #50633f; color: #fff; }
+
+.rv-choiceText { flex: 1; min-width: 0; }
+
+.rv-tag {
+  flex: none;
+  padding: 0.05rem 0.4rem;
+  border-radius: 99px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: #efeae1;
+  color: #5c574f;
+}
+.rv-tag[data-voice="clear"] { background: #e6ece0; color: #3f5230; }
+.rv-tag[data-voice="warm"] { background: #fce4e8; color: #8b3a4c; }
+
+/* ---- Foot ---- */
+.rv-foot { padding: 0.8rem 1.1rem 1rem; border-top: 1px solid #e7e0d6; background: #faf8f4; }
+.rv-count { margin: 0 0 0.55rem; color: #5c574f; }
+.rv-footRow { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+
+.rv-manual {
+  width: 100%;
+  margin-top: 0.7rem;
+  padding: 0.5rem;
+  border: 1px solid #c9c2b5;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.78rem;
+  resize: vertical;
+}
+
+.rv-reopen {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 100;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 99px;
+  background: #50633f;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -10px rgba(40, 36, 30, 0.6);
+}
+
+/* A narrow window has no room for a page AND a panel: the panel becomes
+   a sheet over the bottom half, and the page keeps its width. */
+@media (max-width: 62rem) {
+  .rv-stage[data-panel="true"] { margin-right: 0; padding-bottom: 55vh; }
+  .rv-panel { inset: auto 0 0 0; width: auto; height: 55vh; border-left: 0; border-top: 1px solid #d9d3c8; }
+}
