@@ -1,4 +1,3 @@
-import { CONFIG } from '../../config'
 import { DATE_LINE, FOOTER, NAMES } from '../content'
 import s from './SiteFooter.module.css'
 
@@ -15,8 +14,6 @@ export function SiteFooter() {
         <p className={s.date}>{DATE_LINE}</p>
 
         <p className={s.note}>{FOOTER.note}</p>
-
-        <p className={s.tag}>{CONFIG.hashtag}</p>
 
         <a className={s.link} href={FOOTER.stdHref}>{FOOTER.stdLabel}</a>
       </div>

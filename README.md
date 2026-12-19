@@ -108,7 +108,7 @@ The sections, in the order a guest needs them:
 | Hero | The date, the two names in script (side by side, or one above the other on a phone), the shape of the day in one sentence — and an **RSVP** button that goes straight to the form |
 | The day | Organised by **place** — the church, then the restaurant — because "where am I meant to be" is the real question. Each has its address and an "Open in Maps" link; there is no map drawn on the page. The two sit **side by side** on a wide screen, the ceremony left of the thread and the reception right, and stack on a narrow one. The tea ceremony is deliberately absent: it is for the two families only |
 | Photographs | Three from the engagement shoot, whole and side by side at one height (see [Photographs](#photographs)) |
-| **Q&A** | Eight questions about the two of them. Some they answered **one each**, on opposite sides of the thread (Ashley left, Victor right); some they answered **together**, in one block centred on the thread. The proposal question carries the two photographs of it |
+| **Q&A** | Seven questions about the two of them. Some they answered **one each**, on opposite sides of the thread (Ashley left, Victor right); some they answered **together**, in one block centred on the thread. The proposal question carries the two photographs of it |
 | Good to know | The practical FAQ. Native `<details>`, so it works before the JavaScript loads. Parking, rides and the drive between the venues live here and in the schedule. **"Where should I stay?"** is one of these questions: its answer opens onto a live map of the hotels around the reception, each with a photo and its price for the wedding night (Stay22, see below), offered as a reference only. The map loads only when the question is opened |
 | A photograph | One more, directly above the form |
 | **RSVP** | A reply card in numbered steps. Find your invitation, and it offers exactly the seats saved for it — see [RSVP](#rsvp) |
@@ -211,10 +211,10 @@ photographs. The "about 45 miles, about an hour" between the venues is
 an estimate from the two addresses — check it against a map. The Q&A is the
 couple's own questions and answers (given December 2026), reworded to be short.
 
-**Not real yet:** a few FAQ answers are unconfirmed (a nap
-room for children, vegetarian and gluten-free courses, phones away during the
-vows), and so is the registry. The footer still says details are being
-confirmed.
+**Not real yet:** one FAQ answer is unconfirmed (vegetarian and gluten-free
+courses). There is no registry: the gifts note asks anyone who wants to
+contribute to get in touch with Ashley or Victor. The footer still says more
+details are on the way.
 
 **Deliberately absent:** the tea ceremony (it is for the two families only), a
 dress-code section, a "getting around" card, and a separate "Where to stay"
@@ -274,7 +274,7 @@ grid. If a file is replaced under the same name, raise `VERSION` in
 
 The save-the-date's portrait is separate (`assets/portrait*`, see Credits) and
 is no longer shown on the main page.
-| `GIFTS` | Registry note |
+| `GIFTS` | The note on gifts: no registry; get in touch to contribute |
 
 The date is **not** in that file. It comes from `app/src/config.ts` — the same
 value that drives the save-the-date's countdown — and the printed line

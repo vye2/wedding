@@ -32,7 +32,7 @@
    knows it is being reviewed. This file is not part of the built site.
    ===================================================================== */
 
-import { CONFIG, weddingDateParts } from '../config'
+import { CONFIG } from '../config'
 import { DAY, FOOTER, GIFTS, HERO, KNOW, NAV, QA, RSVP, TRAVEL } from '../home/content'
 
 export type Voice = 'current' | 'clear' | 'warm'
@@ -60,8 +60,6 @@ export interface Section {
   slots: Slot[]
 }
 
-const date = weddingDateParts(CONFIG.weddingDate)
-const onTheDay = date ? `${date.weekday}, ${date.month} ${date.day}` : 'the wedding day'
 
 /** A slot whose value is one string. The first value is read off the
  *  page, so "current" can never drift from what actually ships. */
@@ -88,7 +86,7 @@ function text(
   }
 }
 
-/** A slot whose value is a whole list — the three events, the nine FAQ
+/** A slot whose value is a whole list — the three events, the eight FAQ
  *  answers. Reviewed as a set, because a list in three voices at once is
  *  not something anyone would ship. */
 function set<T>(
@@ -178,16 +176,6 @@ export const SECTIONS: Section[] = [
         'Two events, one day',
         'What’s happening, and when',
       ]),
-      text('day.intro', 'Introduction', () => DAY.intro, (v) => { DAY.intro = v }, [
-        {
-          voice: 'clear',
-          text: `Both events are on ${onTheDay}. The ceremony is in San Jose at 11:30 AM and the reception is in Burlingame at 5:30 PM. The two venues are about 45 miles apart, so allow about an hour to drive.`,
-        },
-        {
-          voice: 'warm',
-          text: 'We are so glad you are coming. The ceremony is in San Jose in the morning, and we celebrate that evening in Burlingame — about an hour’s drive away, with plenty of time in between.',
-        },
-      ]),
       set<EventWords[]>(
         'day.events',
         'The two events (names and descriptions)',
@@ -237,7 +225,7 @@ export const SECTIONS: Section[] = [
     slots: [
       label('qa', QA, ['About us', 'Us']),
       text('qa.title', 'Heading', () => QA.title, (v) => { QA.title = v }, [
-        { voice: 'clear', text: 'Eight questions about the two of us' },
+        { voice: 'clear', text: 'Seven questions about the two of us' },
         { voice: 'warm', text: 'A little about us' },
         'He said, she said',
       ]),
@@ -257,7 +245,7 @@ export const SECTIONS: Section[] = [
       ]),
       set<typeof KNOW.items>(
         'know.items',
-        'The nine questions and answers (not "Where should I stay?", below)',
+        'The eight questions and answers (not "Where should I stay?", below)',
         () => KNOW.items.filter((item) => !item.hotels),
         // The hotel question keeps its place whichever wording is picked.
         (items) => {
@@ -280,7 +268,7 @@ export const SECTIONS: Section[] = [
               },
               {
                 q: 'Are children welcome?',
-                a: 'Yes. Please mention them in your RSVP so we can plan the seating. There will be a quiet place for naps.',
+                a: 'Children named on your invitation are invited, and the RSVP form will show them. Space is limited, so we can only welcome the guests named on each invitation.',
               },
               {
                 q: 'What time should I arrive?',
@@ -297,10 +285,6 @@ export const SECTIONS: Section[] = [
               {
                 q: 'What if I have a dietary restriction?',
                 a: 'Please note it in your RSVP. The dinner will include vegetarian and gluten-free courses.',
-              },
-              {
-                q: 'Can I take and post photos?',
-                a: `Yes, after the ceremony. Please keep phones away during the vows. Tag your photos ${CONFIG.hashtag}.`,
               },
               {
                 q: 'What will the weather be like?',
@@ -321,7 +305,7 @@ export const SECTIONS: Section[] = [
               },
               {
                 q: 'Are children welcome?',
-                a: 'Yes, we would love to have them. Let us know in your RSVP so we can seat you somewhere convenient — and there will be a quiet spot for naps.',
+                a: 'We love your little ones! Any children named on your invitation are warmly invited, and they will show up in the RSVP form too. Our space is limited, so we are only able to welcome the guests named on each invitation. Thank you so much for understanding.',
               },
               {
                 q: 'What time should we arrive?',
@@ -338,10 +322,6 @@ export const SECTIONS: Section[] = [
               {
                 q: 'I have a dietary restriction.',
                 a: 'Please tell us in your RSVP. The dinner will have vegetarian and gluten-free courses, and we want to make sure you are well fed.',
-              },
-              {
-                q: 'Can I post photos?',
-                a: `Please do — after the ceremony. During the vows we would love for you to put your phone away and be with us. When you post, tag ${CONFIG.hashtag}.`,
               },
               {
                 q: 'What is the weather like in May?',
@@ -408,25 +388,21 @@ export const SECTIONS: Section[] = [
     title: 'Gifts',
     target: '#gifts-title',
     slots: [
-      text('gifts.eyebrow', 'Section name', () => GIFTS.eyebrow, (v) => { GIFTS.eyebrow = v }, ['Registry']),
+      text('gifts.eyebrow', 'Section name', () => GIFTS.eyebrow, (v) => { GIFTS.eyebrow = v }, ['A note on gifts']),
       text('gifts.title', 'Heading', () => GIFTS.title, (v) => { GIFTS.title = v }, [
-        { voice: 'clear', text: 'Gifts and registry' },
+        { voice: 'clear', text: 'Gifts' },
         { voice: 'warm', text: 'Your presence is the best gift' },
         'Having you there is the gift',
       ]),
       text('gifts.body', 'Paragraph', () => GIFTS.body, (v) => { GIFTS.body = v }, [
         {
           voice: 'clear',
-          text: 'Your presence at our wedding is the best gift we could ask for. If you would like to give something, we have a small registry, and red envelopes are traditional in both our families. Neither is expected.',
+          text: 'Your presence at our wedding is the best gift we could ask for. We do not have a registry. If you would like to make a contribution, please contact Ashley or Victor. Nothing is expected.',
         },
         {
           voice: 'warm',
-          text: 'Many of you are traveling a long way to be with us, and that truly is the gift. If you would like to do something more, we have a small registry, and a red envelope is traditional in both our families. Please know that neither is expected.',
+          text: 'Having you there with us is truly all we could ask for. There is no registry, but if you would like to contribute, Ashley or Victor would be happy to hear from you. Nothing at all is expected.',
         },
-      ]),
-      text('gifts.link', 'Registry line', () => GIFTS.linkLabel, (v) => { GIFTS.linkLabel = v }, [
-        { voice: 'clear', text: 'Registry link coming soon' },
-        { voice: 'warm', text: 'Registry link coming soon' },
       ]),
     ],
   },

@@ -25,7 +25,7 @@ import s from './QandA.module.css'
    the page, they keep their own shapes and share one height.
 
    NOT an accordion. These are meant to be read straight through, and
-   hiding eight of them behind a click would be hiding the one part of
+   hiding seven of them behind a click would be hiding the one part of
    the page that isn't logistics.
    ===================================================================== */
 export function QandA() {
@@ -64,8 +64,8 @@ export function QandA() {
                           className={s.img}
                           sizes={
                             photo.width > photo.height
-                              ? '(max-width: 36rem) 90vw, (max-width: 62rem) 58vw, 30rem'
-                              : '(max-width: 36rem) 90vw, (max-width: 62rem) 32vw, 17rem'
+                              ? '(max-width: 36rem) 90vw, (max-width: 62rem) 45vw, 26rem'
+                              : '(max-width: 36rem) 90vw, (max-width: 62rem) 34vw, 20rem'
                           }
                         />
                       </div>

@@ -5,10 +5,9 @@
    real — given by the couple — and so are the Q&A (their own questions
    and answers, tightened) and the photographs. Where to stay is a live
    map of hotels inside the practical questions, not a list of ours (see
-   STAY22). A few practical
-   answers in KNOW are still unconfirmed — the nap room, the vegetarian
-   and gluten-free courses, phones away during the vows — and so is the
-   registry in GIFTS.
+   STAY22). One practical answer in KNOW is still unconfirmed: the
+   vegetarian and gluten-free courses. There is no registry: GIFTS asks
+   anyone who wants to contribute to get in touch with the couple.
 
    There is no dress-code section and no "getting around" card: the
    couple took both out. Parking, rides and the drive between the venues
@@ -51,11 +50,10 @@ export const NAV: NavItem[] = [
 ]
 
 export const HERO = {
-  /* The shape of the day in one plain sentence. A guest who reads only
-     this line should already know where they need to be, and roughly
-     when. */
-  line: 'A morning ceremony in San Jose, and dinner that evening in Burlingame.',
-  sub: 'Everything you need is below.',
+  /* A welcome under the names. The where and when are in the date line
+     above it and in the schedule just below. */
+  line: 'We can’t wait to celebrate with you.',
+  sub: 'Scroll down for all the details.',
   /* The one thing the page asks of a guest, offered before the scroll.
      Same word as the nav link and the section it lands on. */
   cta: 'RSVP',
@@ -80,12 +78,7 @@ export interface Movement {
 
 export const DAY = {
   eyebrow: 'The day',
-  title: 'The ceremony and the reception',
-  /* The distance is an estimate from the two addresses (San Jose to
-     Burlingame, mostly on US-101). Check it against a map before the
-     invitations go out. */
-  intro:
-    'Both are on the same Saturday: the ceremony in San Jose in the morning, and the reception in Burlingame in the evening. The two are about 45 miles apart, so allow about an hour to drive between them.',
+  title: 'Our wedding day',
   mapLabel: 'Open in Maps',
   movements: [
     {
@@ -93,7 +86,7 @@ export const DAY = {
       address: '5111 San Felipe Road, San Jose, CA 95135',
       time: '11:30 AM',
       timeNote: 'please arrive by 11:00',
-      title: 'The ceremony',
+      title: 'Ceremony',
       body:
         'The ceremony begins at 11:30 sharp, so please arrive 30 minutes early. The church has its own parking lot, with plenty of room.',
     },
@@ -102,7 +95,7 @@ export const DAY = {
       address: '1492 Old Bayshore Highway, Burlingame, CA 94010',
       time: '5:30 PM',
       timeNote: 'dinner at 6:30',
-      title: 'The reception',
+      title: 'Reception',
       body:
         'Guests arrive from 5:30 PM, and dinner is served at 6:30 PM, with dancing afterwards. If you plan to drink, please plan to rideshare or carpool.',
     },
@@ -224,7 +217,7 @@ export type Question = (
    guest came for. */
 export const QA = {
   eyebrow: 'Q&A',
-  title: 'Get to know us',
+  title: 'A little about us',
   /** The label over an answer they gave together. */
   bothLabel: `${NAMES.first} & ${NAMES.second}`,
   questions: [
@@ -232,16 +225,6 @@ export const QA = {
       q: 'How did you two meet?',
       both:
         'Online. We had a few mutuals, started messaging, and found out we had a lot in common. Then we met up, and the rest is history.',
-    },
-    {
-      q: 'Who said it first?',
-      both:
-        'Victor, technically, over text. Ashley said it out loud first. We were going through our first “rough patch.”',
-    },
-    {
-      q: 'What do you argue about most?',
-      first: 'Listening ears not listening.',
-      second: 'Attention paying not attentioning.',
     },
     {
       q: 'What was your best date?',
@@ -258,7 +241,8 @@ export const QA = {
       first: 'I was so nervous I said “sure.”',
       second:
         'Couldn’t have gone better. Just kidding. I proposed at West Lake in Hangzhou on October 26, 2025. It is the city’s most famous lake: beautiful, and very Instagram-worthy. Probably hundreds of strangers were watching with their phones out. Ashley was so nervous she said “sure.”',
-      /* The moment itself, where the story is told. */
+      /* The moment itself, where the story is told, with the ring in the
+         middle. */
       photos: [
         {
           file: 'proposal-ring',
@@ -266,6 +250,15 @@ export const QA = {
           width: 1600,
           height: 1200,
           alt: 'Victor on one knee with the ring on a stone walkway at West Lake, Ashley smiling down at him, a pavilion on the water behind them',
+        },
+        /* The save-the-date's portrait, showing off the ring.
+           Web copies of assets/portrait, metadata removed like the rest. */
+        {
+          file: 'ring-hands',
+          widths: [600, 1200],
+          width: 1200,
+          height: 1200,
+          alt: 'Ashley and Victor, arms wrapped together, her engagement ring on show',
         },
         {
           file: 'proposal-hand',
@@ -281,6 +274,11 @@ export const QA = {
       q: 'Describe your other half in three words.',
       first: 'Hardworking, simp, ADHD.',
       second: 'Caring, open-minded, silly.',
+    },
+    {
+      q: 'What do you argue about most?',
+      first: 'Listening ears not listening.',
+      second: 'Attention paying not attentioning.',
     },
     {
       q: 'What’s your other half’s most useless talent?',
@@ -300,27 +298,29 @@ export interface Faq {
 
 export const KNOW = {
   eyebrow: 'Good to know',
-  title: 'The practical answers',
+  title: 'Questions you might have',
   items: [
     {
-      q: 'How do we RSVP?',
-      a: 'With the form just below these questions. Find your name, tell us who is coming, and send it — it comes straight to the two of us. One reply covers everyone on your invitation, and the reply-by date is on the invitation itself.',
+      q: 'How do I RSVP?',
+      a: 'Use the RSVP form on this page. Find your name, tell us who is coming, and press send. One reply covers everyone on your invitation. The reply-by date is on your invitation.',
     },
     {
-      q: 'Can I bring someone?',
-      a: 'Your invitation names everyone we have saved a seat for, and the RSVP form will show you the same number. We would happily invite the whole Bay Area, but the room has a number and we have reached it.',
+      q: 'Can I bring a guest?',
+      a: 'Your invitation lists everyone we have reserved a seat for, and the RSVP form shows the same number. We are not able to add seats beyond that.',
     },
     {
       q: 'Are children welcome?',
-      a: 'Yes, and there will be somewhere for them to nap through the toasts. Tell us in your RSVP if you are bringing them so we can seat you near a door.',
+      a: 'We love your little ones! Any children named on your invitation are warmly invited, and they will show up in the RSVP form too. Our space is limited, so we are only able to welcome the guests named on each invitation. Thank you so much for understanding.',
     },
     {
       q: 'What time should I arrive?',
-      a: 'Please arrive at the church by 11:00 AM. The ceremony begins at 11:30 sharp.',
+      a: 'Please arrive at the church by 11:00 AM. The ceremony starts at 11:30 AM sharp.',
     },
+    /* The distance is an estimate from the two addresses (San Jose to
+       Burlingame, mostly on US-101). Check it against a map. */
     {
-      q: 'How far apart are the church and the restaurant?',
-      a: 'About 45 miles: the church is in San Jose and the restaurant is in Burlingame. Allow about an hour to drive. There is no shuttle, so please plan your own way there.',
+      q: 'How far apart are the two venues?',
+      a: 'About 45 miles. The church is in San Jose and the restaurant is in Burlingame, so allow about an hour to drive. There is no shuttle.',
     },
     {
       q: 'Where should I stay?',
@@ -329,19 +329,15 @@ export const KNOW = {
     },
     {
       q: 'Where do I park?',
-      a: 'The church has its own parking lot, with plenty of room. For the reception, please plan to rideshare or carpool if you plan to drink.',
+      a: 'The church has a parking lot with plenty of spaces. For the reception, please use a rideshare or carpool if you plan to drink.',
     },
     {
-      q: 'I have a dietary restriction.',
-      a: 'Note it in your RSVP. The dinner will have vegetarian and gluten-free courses, and we would rather ask you than guess.',
+      q: 'What if I have a dietary restriction?',
+      a: 'Please note it in your RSVP. The dinner will include vegetarian and gluten-free courses.',
     },
     {
-      q: 'Can I post photos?',
-      a: 'Please do, after the ceremony — tag them ' + CONFIG.hashtag + '. During the vows we would love every phone in a pocket.',
-    },
-    {
-      q: 'What is the weather like in May?',
-      a: 'Warm in the afternoon and properly cold once the sun goes. Everyone who has not lived here gets this wrong exactly once.',
+      q: 'What will the weather be like?',
+      a: 'Warm in the afternoon and cold after sunset. Bring a jacket.',
     },
   ] satisfies Faq[],
 }
@@ -364,9 +360,9 @@ function listed(names: string[]): string {
    label is an instruction: say what to type, say what happens next. */
 export const RSVP = {
   eyebrow: 'RSVP',
-  title: 'Let us know',
+  title: 'Will you be joining us?',
   intro:
-    'It takes about a minute. Find your invitation, tell us who is coming, and send. One reply covers everyone on your invitation.',
+    'We would love to know if you can make it. It takes about a minute, and one reply covers everyone on your invitation.',
 
   done: 'Done',
 
@@ -432,14 +428,13 @@ export const RSVP = {
 
 export const GIFTS = {
   eyebrow: 'Gifts',
-  title: 'Genuinely, you being there is the thing',
+  title: 'Your presence is the best gift',
   body:
-    'A lot of you are flying a long way to stand in that room, and that is the gift. If you would like to do something more, there is a small registry, and a red envelope is traditional in both our families. Neither is expected.',
-  linkLabel: 'The registry — link to come',
+    'Many of you are traveling a long way to be with us, and that truly is the gift. We don’t have a registry, but if you would like to make a contribution, please feel free to reach out to Ashley or Victor. Please know that nothing is expected.',
 }
 
 export const FOOTER = {
-  note: 'Details are still being confirmed. This page is where they will appear first.',
+  note: 'A few more details are on the way — check back here for updates.',
   stdLabel: 'See the save-the-date',
   stdHref: '/save-the-date.html',
 }

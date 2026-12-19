@@ -22,7 +22,7 @@ export function TheDay() {
   return (
     <section className={s.section} id="day" aria-labelledby="day-title" data-thread>
       <div className="wrap">
-        <SectionHead eyebrow={DAY.eyebrow} title={DAY.title} titleId="day-title" intro={DAY.intro} />
+        <SectionHead eyebrow={DAY.eyebrow} title={DAY.title} titleId="day-title" />
 
         <ol className={s.list}>
           {DAY.movements.map((m) => (

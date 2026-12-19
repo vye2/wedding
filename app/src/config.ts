@@ -22,7 +22,6 @@ export interface SaveTheDateConfig {
   weddingDate: string
 
   region: string
-  hashtag: string
 
   /** The engagement portrait — the hero of the card. Portrait screens get
    *  the tall crop (the card fills a phone there, so the square version
@@ -46,7 +45,6 @@ export const CONFIG: SaveTheDateConfig = {
   weddingDate: '2027-05-15T15:00:00',
 
   region: 'San Francisco Bay Area',
-  hashtag: '#HappilyEverHuynh',
 
   portrait: {
     wide: { webp: '/assets/portrait.webp?v=1', jpg: '/assets/portrait.jpg?v=1' },

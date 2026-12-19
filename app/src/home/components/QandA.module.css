@@ -105,7 +105,7 @@
    Centred on the thread, with paper behind the caption so the line
    passes behind the block and not through its words. */
 .photos {
-  max-width: 47rem;
+  max-width: 60rem;
   margin: clamp(2rem, 5vw, 3rem) auto 0;
   background: var(--ivory);
 }

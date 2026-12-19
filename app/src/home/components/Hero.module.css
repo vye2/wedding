@@ -37,7 +37,7 @@
   margin: 2.4rem 0 0;
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(5rem, 13vw, 8.4rem);
+  font-size: clamp(6rem, 21.5vw, 16rem);
   line-height: 1;
   color: var(--ink);
   background: var(--ivory);
@@ -113,6 +113,11 @@
   .date, .names, .line, .sub, .cta { animation: none; }
 }
 
+/* The names are wider than the page's text column, so the masthead gets
+   the whole width of the screen. Everything else in it has its own,
+   narrower measure. Two class names deep so it beats .wrap. */
+.hero .inner { max-width: none; }
+
 /* ============================ NARROW ============================
    KEEP LAST.
 
@@ -140,8 +145,8 @@
    On one line, the names would have to shrink until the small letters
    were a few pixels tall. Stacked, they can stay large. */
 @media (max-width: 36rem) {
-  .names { margin-top: 2.8rem; font-size: clamp(4.4rem, 24vw, 6rem); line-height: 0.92; }
+  .names { margin-top: 2.8rem; font-size: clamp(6rem, 43vw, 11.5rem); line-height: 0.62; }
   .name { display: block; }
   /* Room below for the curl at the top of the V, which rises into it. */
-  .amp { display: block; margin: 0.08em 0 0.12em; font-size: 0.85em; }
+  .amp { display: block; margin: 0.1em 0 0.16em; font-size: 0.6em; line-height: 0.8; }
 }

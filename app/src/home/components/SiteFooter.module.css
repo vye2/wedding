@@ -15,7 +15,7 @@
 .names {
   margin-top: clamp(2.2rem, 5vw, 3rem);
   font-family: var(--font-script);
-  font-size: clamp(2.6rem, 13vw, 4.2rem);
+  font-size: clamp(3.6rem, 21.5vw, 6.8rem);
   line-height: 1;
   color: var(--ink);
 }
@@ -44,15 +44,6 @@
   font-size: 1rem;
   line-height: 1.6;
   color: var(--muted);
-}
-
-.tag {
-  margin-top: 1.6rem;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: var(--thread);
 }
 
 .link {
