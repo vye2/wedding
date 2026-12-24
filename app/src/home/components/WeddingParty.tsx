@@ -4,8 +4,8 @@ import { SectionHead } from './SectionHead'
 import s from './WeddingParty.module.css'
 
 /* =====================================================================
-   THE WEDDING PARTY — a square photo and a name for each friend
-   standing up with us. The bridal party first, then the groom's, each
+   THE WEDDING PARTY — a polaroid for each friend standing up with us,
+   their name written under the photo like the save-the-date's. The bridal party first, then the groom's, each
    under its own label on the thread.
 
    Four across on a wide screen, so the thread runs down the gap in the
@@ -43,25 +43,29 @@ function Person({ member, placeholder }: { member: PartyMember; placeholder: num
 
   return (
     <li className={s.person} data-reveal>
-      {member.photo ? (
-        <Photo
-          photo={member.photo}
-          className={s.photo}
-          sizes="(max-width: 40rem) 45vw, (max-width: 62rem) 30vw, 14rem"
-        />
-      ) : (
-        <div
-          className={s.placeholder}
-          data-tint={placeholder % 4}
-          role="img"
-          aria-label={PARTY.placeholderLabel(member.name)}
-          title={PARTY.placeholderLabel(member.name)}
-        >
-          <span className={s.emoji} aria-hidden="true">{stand?.emoji}</span>
-          <span className={s.caption} aria-hidden="true">{stand?.caption}</span>
-        </div>
-      )}
-      <p className={s.name}>{member.name}</p>
+      {/* A polaroid, like the save-the-date's: the photo in an even band
+          of card stock, and the name written in the deeper band below. */}
+      <figure className={s.polaroid}>
+        {member.photo ? (
+          <Photo
+            photo={member.photo}
+            className={s.photo}
+            sizes="(max-width: 40rem) 40vw, (max-width: 62rem) 26vw, 12rem"
+          />
+        ) : (
+          <div
+            className={s.placeholder}
+            data-tint={placeholder % 4}
+            role="img"
+            aria-label={PARTY.placeholderLabel(member.name)}
+            title={PARTY.placeholderLabel(member.name)}
+          >
+            <span className={s.emoji} aria-hidden="true">{stand?.emoji}</span>
+            <span className={s.excuse} aria-hidden="true">{stand?.caption}</span>
+          </div>
+        )}
+        <figcaption className={s.name}>{member.name}</figcaption>
+      </figure>
       {member.role ? <p className={s.role}>{member.role}</p> : null}
     </li>
   )
