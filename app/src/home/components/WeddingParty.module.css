@@ -108,18 +108,18 @@
   text-wrap: balance;
 }
 
-/* The name, written in the band under the photo in the names' script,
-   as the save-the-date writes theirs. Ms Claudy's small letters are
-   about a fifth of its size, so it is set large for them to read. */
+/* The name, in the band under the photo: the page's serif, as the
+   names were before the polaroids (the script was hard to read at this
+   size). */
 .name {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 30cqw;
-  padding-bottom: 1.5cqw;
-  font-family: var(--font-script);
-  font-size: 29cqw;
-  line-height: 1;
+  height: 24cqw;
+  padding-bottom: 1cqw;
+  font-family: var(--font-display);
+  font-size: max(1.05rem, 12.5cqw);
+  line-height: 1.1;
   white-space: nowrap;
   color: var(--ink);
 }

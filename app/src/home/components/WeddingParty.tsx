@@ -5,7 +5,7 @@ import s from './WeddingParty.module.css'
 
 /* =====================================================================
    THE WEDDING PARTY — a polaroid for each friend standing up with us,
-   their name written under the photo like the save-the-date's. The bridal party first, then the groom's, each
+   their name under the photo. The bridal party first, then the groom's, each
    under its own label on the thread.
 
    Four across on a wide screen, so the thread runs down the gap in the
@@ -44,7 +44,7 @@ function Person({ member, placeholder }: { member: PartyMember; placeholder: num
   return (
     <li className={s.person} data-reveal>
       {/* A polaroid, like the save-the-date's: the photo in an even band
-          of card stock, and the name written in the deeper band below. */}
+          of card stock, and the name in the deeper band below. */}
       <figure className={s.polaroid}>
         {member.photo ? (
           <Photo
