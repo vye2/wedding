@@ -307,7 +307,8 @@ export interface Faq {
    one of PARTY.placeholders, handed out in order, so the jokes don't
    repeat until there are more people than jokes. To add a photo:
    put a square picture in assets/photos/ as party-<name>-400.webp,
-   -800.webp and -400.jpg (metadata removed, like the others), and give
+   -800.webp and -400.jpg (or -600.webp for a smaller original, passing
+   600 as partyPhoto's third argument) (metadata removed, like the others), and give
    that person a `photo`:
 
      { name: 'Caitlin', photo: partyPhoto('caitlin', 'Caitlin, smiling') }
@@ -320,10 +321,10 @@ export interface PartyMember {
   photo?: Photo
 }
 
-/** A square photo of one person in the wedding party, at the sizes the
- *  grid asks for. */
-export function partyPhoto(slug: string, alt: string): Photo {
-  return { file: `party-${slug}`, widths: [400, 800], width: 800, height: 800, alt }
+/** A square photo of one person in the wedding party: a 400 copy and a
+ *  larger one, 800 unless the original was too small for that. */
+export function partyPhoto(slug: string, alt: string, largest = 800): Photo {
+  return { file: `party-${slug}`, widths: [400, largest], width: largest, height: largest, alt }
 }
 
 export const PARTY = {
@@ -348,7 +349,7 @@ export const PARTY = {
       label: 'Groom’s party',
       members: [
         { name: 'Andrew' },
-        { name: 'Creon' },
+        { name: 'Creon', photo: partyPhoto('creon', 'Creon in a white jacket under pink blossoms and paper lanterns at night', 600) },
         { name: 'Henry' },
         { name: 'Jacky' },
         { name: 'Jin' },
