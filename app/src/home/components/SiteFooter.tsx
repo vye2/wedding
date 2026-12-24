@@ -1,5 +1,5 @@
-import { DATE_LINE, FOOTER } from '../content'
-import { ScriptNames } from './ScriptNames'
+import { DATE_LINE, FOOTER, NAME_ORDER } from '../content'
+import { ScriptNames } from '../../components/ScriptNames'
 import s from './SiteFooter.module.css'
 
 /* Where the thread ends. The footer deliberately does NOT carry
@@ -9,7 +9,7 @@ export function SiteFooter() {
     <footer className={s.footer}>
       <div className={`wrap ${s.inner}`}>
         <p className={s.names}>
-          <ScriptNames />
+          <ScriptNames order={NAME_ORDER} />
         </p>
 
         <p className={s.date}>{DATE_LINE}</p>

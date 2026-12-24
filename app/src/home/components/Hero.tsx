@@ -1,5 +1,5 @@
-import { DATE_LINE, HERO } from '../content'
-import { ScriptNames } from './ScriptNames'
+import { DATE_LINE, HERO, NAME_ORDER } from '../content'
+import { ScriptNames } from '../../components/ScriptNames'
 import s from './Hero.module.css'
 
 /* =====================================================================
@@ -21,7 +21,7 @@ export function Hero() {
             wide screen, one to a line on a phone. The heading still
             reads "Ashley & Victor" to a screen reader. */}
         <h1 className={s.names}>
-          <ScriptNames stackOnPhones />
+          <ScriptNames order={NAME_ORDER} stackOnPhones />
         </h1>
 
         <p className={s.line}>{HERO.line}</p>

@@ -17,6 +17,10 @@
    the gaps either side of the "&" keep them clear of it. */
 .first { margin-right: calc(var(--names-h, 8rem) * 0.03); }
 .second { margin-left: calc(var(--names-h, 8rem) * 0.06); }
+/* Victor first (the save-the-date): his tail runs further right than
+   Ashley's, and Ashley's A opens with a wide loop to the left. */
+.first[data-name="Victor"] { margin-right: calc(var(--names-h, 8rem) * 0.1); }
+.second[data-name="Ashley"] { margin-left: calc(var(--names-h, 8rem) * 0.1); }
 
 /* The "&": smaller than a name, in the thread's red, centred on the
    small letters. */
@@ -47,4 +51,13 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* No lettering for one of the names: plain text in the script font,
+   sized to about the same height as the lettering. */
+.fallback {
+  font-family: var(--font-script);
+  font-size: calc(var(--names-h, 8rem) * 0.55);
+  line-height: 1.6;
+  color: var(--ink);
 }

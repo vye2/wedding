@@ -5,8 +5,8 @@ import s from './WeddingParty.module.css'
 
 /* =====================================================================
    THE WEDDING PARTY — a polaroid for each friend standing up with us,
-   their name under the photo. The bridal party first, then the groom's, each
-   under its own label on the thread.
+   their name under the photo. The bridesmaids first, then the groomsmen,
+   each under its own label on the thread.
 
    Four across on a wide screen, so the thread runs down the gap in the
    middle of each row; two across on a phone, beside the thread at the

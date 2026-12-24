@@ -1,6 +1,7 @@
 import type { Ref } from 'react'
 import { weddingDateParts, type SaveTheDateConfig } from '../config'
 import { Countdown } from './Countdown'
+import { ScriptNames } from './ScriptNames'
 import s from './Letter.module.css'
 
 export interface LetterProps {
@@ -60,8 +61,9 @@ export function Letter({ config, revealed, ref }: LetterProps) {
       </figure>
 
       <div className={s.content}>
+        {/* Hand-lettered, the main page's lettering in this card's order. */}
         <h1 className={s.names} id="std-names">
-          {partnerA} <span className={s.amp}>&amp;</span> {partnerB}
+          <ScriptNames order={[partnerA, partnerB]} />
         </h1>
 
         <div className={s.rule} aria-hidden="true">

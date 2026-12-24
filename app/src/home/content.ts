@@ -28,6 +28,8 @@ import { CONFIG, weddingDateParts } from '../config'
    and the card's. Kept as found rather than silently picked; set both
    from here and config.ts when you decide which way round it goes. */
 export const NAMES = { first: 'Ashley', second: 'Victor' } as const
+/** The hand-lettered names, in this page's order (see ScriptNames). */
+export const NAME_ORDER = [NAMES.first, NAMES.second] as const
 
 const parts = weddingDateParts(CONFIG.weddingDate)
 
@@ -300,8 +302,8 @@ export interface Faq {
 }
 
 /* =====================================================================
-   THE WEDDING PARTY — the friends standing up with us. Bridal party
-   first, then the groom's, each in alphabetical order.
+   THE WEDDING PARTY — the friends standing up with us. Bridesmaids
+   first, then groomsmen, each in alphabetical order.
 
    A SQUARE PHOTO EACH. Until one is added, a person shows a placeholder:
    one of PARTY.placeholders, handed out in order, so the jokes don't
@@ -333,7 +335,7 @@ export const PARTY = {
   intro: 'The friends standing beside us on the day.',
   sides: [
     {
-      label: 'Bridal party',
+      label: 'Bridesmaids',
       members: [
         { name: 'Caitlin', photo: partyPhoto('caitlin', 'Caitlin in a flowing cream top, standing in a narrow stone stairway') },
         { name: 'Kiki' },
@@ -346,12 +348,12 @@ export const PARTY = {
       ],
     },
     {
-      label: 'Groom’s party',
+      label: 'Groomsmen',
       members: [
         { name: 'Andrew' },
         { name: 'Creon', photo: partyPhoto('creon', 'Creon in a white jacket under pink blossoms and paper lanterns at night', 600) },
         { name: 'Henry' },
-        { name: 'Jacky' },
+        { name: 'Jacky', photo: partyPhoto('jacky', 'Jacky smiling on a riverboat deck with the city lit up behind him at night') },
         { name: 'Jin' },
         { name: 'Kelvin' },
         { name: 'Kris', photo: partyPhoto('kris', 'Kris smiling in a grey suit') },
