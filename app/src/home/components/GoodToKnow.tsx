@@ -32,7 +32,7 @@ export function GoodToKnow() {
                 <span className={s.qText}>{item.q}</span>
                 <span className={s.mark} aria-hidden="true" />
               </summary>
-              <p className={s.a}>{item.a}</p>
+              <p className={s.a}>{withLinks(item.a)}</p>
 
               {item.hotels && map ? (
                 <div className={s.hotels}>
@@ -62,4 +62,18 @@ export function GoodToKnow() {
       </div>
     </section>
   )
+}
+
+/* "[RSVP](#rsvp)" in an answer becomes a link to that part of the page.
+   Only in-page addresses (#…) are turned into links; anything else is
+   left as the text it is. */
+function withLinks(text: string) {
+  return text.split(/(\[[^\]]+\]\(#[\w-]+\))/).map((part, i) => {
+    const link = /^\[([^\]]+)\]\((#[\w-]+)\)$/.exec(part)
+    return link ? (
+      <a className={s.link} href={link[2]} key={i}>{link[1]}</a>
+    ) : (
+      part
+    )
+  })
 }

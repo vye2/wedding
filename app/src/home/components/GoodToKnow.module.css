@@ -60,6 +60,16 @@
   color: var(--muted);
 }
 
+/* A link inside an answer: the answer's own words, underlined in the
+   thread's colour so it reads as something to press. */
+.link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--thread);
+  text-underline-offset: 3px;
+}
+.link:hover { color: var(--thread); }
+
 /* ---- The live map of hotels, under "Where should I stay?" ----
    What is inside the frame is Stay22's and cannot be styled from here.
    Tall enough for a photo, a price and a name beside the map. */

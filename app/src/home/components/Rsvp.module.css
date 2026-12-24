@@ -431,6 +431,15 @@
   line-height: 1.6;
   color: var(--ink-read);
 }
+/* The addresses to write to instead. Long, so they may break anywhere
+   on a narrow phone rather than run off the card. */
+.failedLink {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--thread);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
 
 /* ---- Sent ----
    Back in the couple's voice, so back in the serif, and centred like

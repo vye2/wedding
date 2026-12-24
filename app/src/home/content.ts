@@ -224,7 +224,7 @@ export const QA = {
     {
       q: 'How did you two meet?',
       both:
-        'Online. We had a few mutuals, started messaging, and found out we had a lot in common. Then we met up, and the rest is history.',
+        'It started with some messages online. We had a few mutuals, started messaging, and found out we had a lot in common. Eventually we met up, and the rest is history.',
     },
     {
       q: 'What was your best date?',
@@ -290,6 +290,8 @@ export const QA = {
 
 export interface Faq {
   q: string
+  /** An answer can link to a place on this page, written the way a
+   *  note would be: [the words](#section-id). */
   a: string
   /** Shows the live map of hotels under the answer. The question is
    *  left out altogether when there is no map to show (see STAY22). */
@@ -302,7 +304,7 @@ export const KNOW = {
   items: [
     {
       q: 'How do I RSVP?',
-      a: 'Use the RSVP form on this page. Find your name, tell us who is coming, and press send. One reply covers everyone on your invitation. The reply-by date is on your invitation.',
+      a: 'Use the [RSVP](#rsvp) form on this page. Find your name, tell us who is coming, and press send. One reply covers everyone on your invitation. The reply-by date is on your invitation.',
     },
     {
       q: 'Can I bring a guest?',
@@ -314,7 +316,7 @@ export const KNOW = {
     },
     {
       q: 'What time should I arrive?',
-      a: 'Please arrive at the church by 11:00 AM. The ceremony starts at 11:30 AM sharp.',
+      a: 'For the ceremony, please arrive at the church by 11:00 AM. It starts at 11:30 AM sharp. For the reception, guests arrive at the restaurant from 5:30 PM, and dinner is served at 6:30 PM.',
     },
     /* The distance is an estimate from the two addresses (San Jose to
        Burlingame, mostly on US-101). Check it against a map. */
@@ -329,7 +331,7 @@ export const KNOW = {
     },
     {
       q: 'Where do I park?',
-      a: 'The church has a parking lot with plenty of spaces. For the reception, please use a rideshare or carpool if you plan to drink.',
+      a: 'There is plenty of parking at both the church and the restaurant. If you plan to drink at the reception, please use a rideshare or carpool.',
     },
     {
       q: 'What if I have a dietary restriction?',
@@ -408,8 +410,14 @@ export const RSVP = {
 
   /* Says what happened AND what didn't. A guest who sees a vague error
      can't tell whether their reply half-arrived; this one can. */
-  failed:
-    'That did not send, and nothing has reached us. Please try again in a moment — or tell one of us directly.',
+  failed: {
+    text: 'That did not send, and nothing has reached us. Please try again in a moment, or email your reply to us directly at',
+    /* Shown as links that open a new email, already titled. These are
+       public: anyone reading the page can see them. */
+    emails: ['898victory@gmail.com', 'ashleyhuynh14@gmail.com'],
+    or: 'or',
+    subject: 'Wedding RSVP',
+  },
 
   thanks: {
     accepted: {

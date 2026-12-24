@@ -253,14 +253,14 @@ export const SECTIONS: Section[] = [
           const hotels = KNOW.items[at]
           KNOW.items = hotels ? [...items.slice(0, at), hotels, ...items.slice(at)] : items
         },
-        (items) => excerpt(items[0]?.a ?? ''),
+        (items) => excerpt((items[0]?.a ?? '').replace(/\[([^\]]+)\]\(#[\w-]+\)/g, '$1')),
         [
           {
             voice: 'clear',
             value: [
               {
                 q: 'How do I RSVP?',
-                a: 'Use the RSVP form on this page. Find your name, tell us who is coming, and press send. One reply covers everyone on your invitation. The reply-by date is on your invitation.',
+                a: 'Use the [RSVP](#rsvp) form on this page. Find your name, tell us who is coming, and press send. One reply covers everyone on your invitation. The reply-by date is on your invitation.',
               },
               {
                 q: 'Can I bring a guest?',

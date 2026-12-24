@@ -84,9 +84,9 @@ export function Rsvp() {
     setAttending(null)
     // An invitation for one has nothing to count.
     setCount(invitation.seats === 1 ? 1 : null)
-    // The first seat is theirs. They can still change it — the name on
-    // an envelope is not always the name on a place card.
-    setNames([invitation.name, ...Array<string>(invitation.seats - 1).fill('')])
+    // Every name box starts empty. The name on an envelope is often a
+    // household ("Annie Do and Family"), not the name of anyone coming.
+    setNames(Array<string>(invitation.seats).fill(''))
     setProblem(null)
     setStatus('idle')
     // The search box has just been replaced by the panel naming them.
@@ -309,7 +309,21 @@ export function Rsvp() {
               {answered ? (
                 <div className={s.finish}>
                   {status === 'failed' ? (
-                    <p className={s.failed} role="alert">{RSVP.failed}</p>
+                    <p className={s.failed} role="alert">
+                      {RSVP.failed.text}{' '}
+                      {RSVP.failed.emails.map((email, i) => (
+                        <span key={email}>
+                          {i > 0 ? ` ${RSVP.failed.or} ` : null}
+                          <a
+                            className={s.failedLink}
+                            href={`mailto:${email}?subject=${encodeURIComponent(RSVP.failed.subject)}`}
+                          >
+                            {email}
+                          </a>
+                        </span>
+                      ))}
+                      .
+                    </p>
                   ) : null}
 
                   {/* aria-disabled, not disabled: a disabled button drops

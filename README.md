@@ -23,10 +23,9 @@ it.
 > ⚠️ **Some content is still placeholder.** The schedule, the two venues and
 > the photographs are real, and so is the Q&A. A few
 > FAQ answers are unconfirmed — see the warning below before
-> this goes anywhere near a guest. The guest list in `app/src/home/guests.ts` is
-> sample names too. No real guest data, emails, or phone numbers are in this
-> repo **yet** — the real guest list will be, once you put it there, and it
-> ships to every visitor's browser. See [RSVP](#rsvp).
+> this goes anywhere near a guest. The real guest list is in
+> `app/src/home/guests.ts`, and it ships to every visitor's browser. See
+> [RSVP](#rsvp).
 
 ## What's here
 
@@ -49,7 +48,7 @@ it.
 │       │
 │       ├── home/                 # ---- the main page ----
 │       │   ├── content.ts        # EVERY WORD on the main page, in one file
-│       │   ├── guests.ts         # THE GUEST LIST: name → seats. Sample data — replace it
+│       │   ├── guests.ts         # THE GUEST LIST: name on the envelope → seats
 │       │   ├── sendRsvp.ts       # emails a reply via Web3Forms; the access key goes here
 │       │   ├── stay22.ts         # builds the address of the live hotel map (Stay22)
 │       │   ├── Home.tsx          # section order
@@ -402,8 +401,9 @@ guest can see how much there is; each opens when the one before it is answered.
 2. **Can you make it?** Yes or no.
 3. **Who is coming?** "How many of you are coming?" offers **1 up to the seats
    saved for that invitation and nothing higher** — the choices are the limit.
-   Then one labelled name field per person, the first filled in with the name
-   they picked. An invitation for one skips this step entirely.
+   Then one labelled name field per person, all empty: the name on an envelope
+   is often a household, not a person. An invitation for one skips this step
+   entirely.
 4. **Anything we should know?** Optional.
 
 The send button appears once step 2 is answered. The form only says "thank you"
@@ -416,13 +416,17 @@ One table, name → seats:
 
 ```ts
 const SEATS_BY_NAME: Record<string, number> = {
-  'Linh Tran': 2,       // Linh and one other
-  'Priya Raman': 1,     // Priya alone
+  'Ong Ba Linh': 2,           // the two of them
+  'Annie Do and Family': 4,   // Annie and three others
+  'Tiffany': 1,               // Tiffany alone
 }
 ```
 
-- **The number includes the person named.**
-- **Every name in there now is a sample.** Replace the table with the real list.
+- **Each name is as written on the envelope**, so guests find the name they're
+  holding. Immediate family aren't listed; they don't RSVP.
+- **The number is everyone the invitation covers**, the person named included.
+- **Every name must be different.** Two the same can't be told apart in the
+  search. TypeScript refuses a repeated name, so the build fails until one changes.
 - Search ignores case and accents (`nguyen` finds `Nguyễn`, `dang` finds `Đặng`)
   and matches the start of any word, in any order.
 - Nothing is suggested until two letters are typed, and at most six names show.

@@ -4,11 +4,15 @@
    the number beside the name they pick is the most people they can
    reply for.
 
-   EVERY NAME BELOW IS A SAMPLE. Replace the whole table with the real
-   list before this goes near a guest.
+   EACH NAME IS AS WRITTEN ON THE ENVELOPE, so a guest finds the name
+   they are holding. Immediate family are not listed: they don't RSVP.
 
-   THE NUMBER INCLUDES THE PERSON NAMED. 'Linh Tran': 2 is Linh and one
-   other, not Linh and two others.
+   THE NUMBER IS EVERYONE THE INVITATION COVERS. 'Ong Ba Linh': 2 is the
+   two of them; 'Annie Do and Family': 4 is Annie and three others.
+
+   EVERY NAME MUST BE DIFFERENT. Two invitations with the same name
+   can't be told apart in the search, and the second would replace the
+   first. Two families who share a name need something extra on one.
 
    THIS FILE SHIPS TO EVERY VISITOR. There is no server, so the table is
    compiled into the page's JavaScript and anyone who opens the bundle
@@ -26,22 +30,88 @@ export interface Invitation {
 }
 
 const SEATS_BY_NAME: Record<string, number> = {
-  /* FOR TESTING THE LIVE FORM. Type "test" in the RSVP search to find
-     it. A reply to it arrives like any other, with this name in the
-     subject. Remove it before the invitations go out. */
-  'Test Invitation': 3,
-  'Linh Tran': 2,
-  'Thảo Nguyễn': 1,
-  'Minh Châu Đặng': 4,
-  'Wei Zhang': 2,
-  'Mei Lin Zhang': 1,
-  'Daniel Okafor': 2,
-  'Priya Raman': 1,
-  'Sofia Marchetti': 3,
-  'Tomás Rivera': 2,
-  'Hannah Lindqvist': 1,
-  'Kenji Watanabe': 4,
-  'Amara Osei': 5,
+  'Ong Hai and Family': 3,
+  'Ba Ha': 1,
+  'Bac Tri': 1,
+  'Bac Phuong and Mandy Nguyen': 2,
+  'Khani Choi': 1,
+  'Karly Nguyen and Teela Huff': 2,
+  'Ong Ba Linh': 2,
+  'Annie Do and Family': 4,
+  'Amy Do': 1,
+  'Michelle Do and Family': 4,
+  'Nicole Do and Mark Lewis': 2,
+  'Ong Ba Nguyet': 2,
+  'Nancy Nguyen and Family': 5,
+  'Kathy Nguyen and Family': 5,
+  'Jenny Nguyen and Family': 4,
+  'Ong Ba Ly and Family': 5,
+  'Ong Trung': 1,
+  'Co Thuy and Family': 4,
+  'Jennifer Le and Jimmy Le': 3,
+  'Bac Thai': 2,
+  'Tien and Dennis Dillard': 2,
+  'Chu Nghia': 1,
+  'Ong Ba Huong': 2,
+  'Ong Ba Huan': 2,
+  'Kendrick Do, Nicole Masuoka and Emmett': 3,
+  'Jeffrey Do, Samantha Ho and Abigail': 3,
+  'Ong Ba Hieu': 2,
+  'Phu Le and Family': 4,
+  'Ngau Doan': 2,
+  'Ong Ba My and Family': 4,
+  'Chu Trong and Family': 3,
+  'Kyle and Amy Nguyen': 2,
+  'Chu Hieu': 2,
+  'Ong Bo & Family': 5,
+  'Ong Kai': 2,
+  'Ong Ba Triem': 2,
+  'Ba Trang': 1,
+  'Toan Nguyen & Family': 3,
+  'Thien Nguyen & Family': 4,
+  'Thuan Nguyen & Family': 3,
+  'Truong Nguyen': 4,
+  'Ba Hai': 1,
+  'John Cooney & Family': 4,
+  'Ong Sa & Family': 5,
+  'Ba Lien': 1,
+  'Hung Lu': 2,
+  'Vinh Lu': 2,
+  'Tan Lu': 2,
+  'Ba Ba, Ba Ut': 2,
+  'Ba Tre & Family': 4,
+  'Caitlin & Derek': 2,
+  'Vivian & Lara': 2,
+  'Mai Huynh & Nam Tran': 2,
+  'Tony Huynh & Family': 4,
+  'Ba Noi & Stephanie': 2,
+  'Bac Cong & Family': 6,
+  'Anh Bi & Family': 3,
+  'Bac Trang & Family': 3,
+  'Ty & Family': 4,
+  'Be & Family': 3,
+  'Chi Giang & Family': 4,
+  'Giang & Hanthi & Family': 4,
+  'Bac Thu': 1,
+  'Bac Minh, Bac Cuc': 2,
+  'Ba Ngoai & Cau Thuc': 2,
+  'Tiffany': 1,
+  'Brina, Kevin': 2,
+  'Sarah Zhou': 1,
+  'Andy Tsoi': 1,
+  'Leon Ngo': 1,
+  'Raymond Cheung & Jade': 2,
+  'Yeji, Owen Gio': 3,
+  'Sonia Kris': 2,
+  'Andrew Huang': 1,
+  'Jacky & Kiki': 2,
+  'Henry Li & Ivy': 2,
+  'Kelvin Lee': 1,
+  'Creon & Tamy': 2,
+  'Alex Ye': 1,
+  'Justin Lee': 1,
+  'Ong Ba Ha': 2,
+  'Bác Lan, Tước': 3,
 }
 
 /** Letters typed before anything is suggested. See the note above. */
