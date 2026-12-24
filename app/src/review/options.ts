@@ -276,7 +276,7 @@ export const SECTIONS: Section[] = [
               },
               {
                 q: 'How far apart are the two venues?',
-                a: 'About 45 miles. The church is in San Jose and the restaurant is in Burlingame, so allow about an hour to drive. There is no shuttle.',
+                a: 'About 45 miles. The church is in San Jose and the restaurant is in Burlingame, so allow about an hour to drive.',
               },
               {
                 q: 'Where do I park?',
@@ -313,7 +313,7 @@ export const SECTIONS: Section[] = [
               },
               {
                 q: 'How do we get from the church to the reception?',
-                a: 'The church is in San Jose and the restaurant is in Burlingame, about 45 miles apart — allow about an hour. We are not running a shuttle, so please plan your own ride. There is plenty of time in between.',
+                a: 'The church is in San Jose and the restaurant is in Burlingame, about 45 miles apart — allow about an hour. Please plan your own ride. There is plenty of time in between.',
               },
               {
                 q: 'Where do we park?',

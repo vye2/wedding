@@ -409,7 +409,7 @@ export const KNOW = {
        Burlingame, mostly on US-101). Check it against a map. */
     {
       q: 'How far apart are the two venues?',
-      a: 'About 45 miles. The church is in San Jose and the restaurant is in Burlingame, so allow about an hour to drive. There is no shuttle.',
+      a: 'About 45 miles. The church is in San Jose and the restaurant is in Burlingame, so allow about an hour to drive.',
     },
     {
       q: 'Where should I stay?',
