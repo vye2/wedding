@@ -5,8 +5,7 @@
    real — given by the couple — and so are the Q&A (their own questions
    and answers, tightened) and the photographs. Where to stay is a live
    map of hotels inside the practical questions, not a list of ours (see
-   STAY22). One practical answer in KNOW is still unconfirmed: the
-   vegetarian and gluten-free courses. There is no registry: GIFTS asks
+   STAY22). There is no registry: GIFTS asks
    anyone who wants to contribute to get in touch with the couple.
 
    There is no dress-code section and no "getting around" card: the
@@ -45,6 +44,8 @@ export interface NavItem {
 export const NAV: NavItem[] = [
   { id: 'day', label: 'The day' },
   { id: 'qa', label: 'Q&A' },
+  /* "Party", not "Wedding party": five links must fit across a phone. */
+  { id: 'party', label: 'Party' },
   { id: 'know', label: 'Good to know' },
   { id: 'rsvp', label: 'RSVP' },
 ]
@@ -272,7 +273,7 @@ export const QA = {
     },
     {
       q: 'Describe your other half in three words.',
-      first: 'Hardworking, simp, ADHD.',
+      first: 'Hardworking, patient, ADHD.',
       second: 'Caring, open-minded, silly.',
     },
     {
@@ -296,6 +297,89 @@ export interface Faq {
   /** Shows the live map of hotels under the answer. The question is
    *  left out altogether when there is no map to show (see STAY22). */
   hotels?: true
+}
+
+/* =====================================================================
+   THE WEDDING PARTY — the friends standing up with us. Bridal party
+   first, then the groom's, each in alphabetical order.
+
+   A SQUARE PHOTO EACH. Until one is added, a person shows a placeholder:
+   one of PARTY.placeholders, handed out in order, so the jokes don't
+   repeat until there are more people than jokes. To add a photo:
+   put a square picture in assets/photos/ as party-<name>-400.webp,
+   -800.webp and -400.jpg (metadata removed, like the others), and give
+   that person a `photo`:
+
+     { name: 'Caitlin', photo: partyPhoto('caitlin', 'Caitlin, smiling') }
+
+   `role` is optional, for "Maid of honor" or "Best man".
+   ===================================================================== */
+export interface PartyMember {
+  name: string
+  role?: string
+  photo?: Photo
+}
+
+/** A square photo of one person in the wedding party, at the sizes the
+ *  grid asks for. */
+export function partyPhoto(slug: string, alt: string): Photo {
+  return { file: `party-${slug}`, widths: [400, 800], width: 800, height: 800, alt }
+}
+
+export const PARTY = {
+  eyebrow: 'Wedding party',
+  title: 'Meet the wedding party',
+  intro: 'The friends standing beside us on the day.',
+  sides: [
+    {
+      label: 'Bridal party',
+      members: [
+        { name: 'Caitlin' },
+        { name: 'Kiki' },
+        { name: 'Sabrina' },
+        { name: 'Sonia' },
+        { name: 'Tamy' },
+        { name: 'Tiffany' },
+        { name: 'Vivian' },
+        { name: 'Yeji' },
+      ],
+    },
+    {
+      label: 'Groom’s party',
+      members: [
+        { name: 'Andrew' },
+        { name: 'Creon' },
+        { name: 'Henry' },
+        { name: 'Jacky' },
+        { name: 'Jin' },
+        { name: 'Kelvin' },
+        { name: 'Kris' },
+        { name: 'Owen' },
+      ],
+    },
+  ] satisfies { label: string; members: PartyMember[] }[],
+  /* Stand-ins until the real photos arrive. Each is an emoji drawn big
+     on a tinted square, with a line of excuse under it. */
+  placeholders: [
+    { emoji: '🦩', caption: 'Still choosing a filter' },
+    { emoji: '🦖', caption: 'Photo lost in 2014' },
+    { emoji: '🐸', caption: 'It’s in the group chat somewhere' },
+    { emoji: '🥔', caption: 'Camera shy' },
+    { emoji: '🦦', caption: 'Taking a selfie any minute now' },
+    { emoji: '🦆', caption: 'Still ironing the outfit' },
+    { emoji: '🐧', caption: 'Practicing their good side' },
+    { emoji: '🍕', caption: 'Out getting snacks' },
+    { emoji: '🦄', caption: 'Refuses to be photographed' },
+    { emoji: '🦥', caption: 'Uploading on dial-up' },
+    { emoji: '🐝', caption: 'Too busy planning' },
+    { emoji: '🐢', caption: 'On the way' },
+    { emoji: '🥟', caption: 'Will send it tomorrow, probably' },
+    { emoji: '🐻', caption: 'Hibernating' },
+    { emoji: '🌮', caption: 'Photo pending approval' },
+    { emoji: '🦍', caption: 'Rehearsing dance moves' },
+  ],
+  /** Read aloud in place of a placeholder, and its hover text. */
+  placeholderLabel: (name: string) => `Photo of ${name} coming soon`,
 }
 
 export const KNOW = {
@@ -335,7 +419,7 @@ export const KNOW = {
     },
     {
       q: 'What if I have a dietary restriction?',
-      a: 'Please note it in your RSVP. The dinner will include vegetarian and gluten-free courses.',
+      a: 'Please let us know in your RSVP. We will do our best to make sure there is something delicious for you, too.',
     },
     {
       q: 'What will the weather be like?',

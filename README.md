@@ -20,10 +20,9 @@ The root **`index.html`** is the exception: a hand-written redirect to
 `/wedding/`, so the bare domain still lands somewhere. The build never touches
 it.
 
-> ⚠️ **Some content is still placeholder.** The schedule, the two venues and
-> the photographs are real, and so is the Q&A. A few
-> FAQ answers are unconfirmed — see the warning below before
-> this goes anywhere near a guest. The real guest list is in
+> ⚠️ **One estimate to confirm.** The schedule, the venues, the photographs, the
+> Q&A and the FAQ are real. The one figure to double-check is the distance
+> between the venues in the FAQ. The real guest list is in
 > `app/src/home/guests.ts`, and it ships to every visitor's browser. See
 > [RSVP](#rsvp).
 
@@ -108,6 +107,7 @@ The sections, in the order a guest needs them:
 | The day | Organised by **place** — the church, then the restaurant — because "where am I meant to be" is the real question. Each has its address and an "Open in Maps" link; there is no map drawn on the page. The two sit **side by side** on a wide screen, the ceremony left of the thread and the reception right, and stack on a narrow one. The tea ceremony is deliberately absent: it is for the two families only |
 | Photographs | Three from the engagement shoot, whole and side by side at one height (see [Photographs](#photographs)) |
 | **Q&A** | Seven questions about the two of them. Some they answered **one each**, on opposite sides of the thread (Ashley left, Victor right); some they answered **together**, in one block centred on the thread. The proposal question carries the two photographs of it |
+| **Wedding party** | The bridal party, then the groom's, four across (two on a phone): a square photo and a name each. Until someone's photo is added they get a joke placeholder, an emoji with an excuse ("Photo lost in 2014"). In the menu as **Party**, so five links fit across a phone |
 | Good to know | The practical FAQ. Native `<details>`, so it works before the JavaScript loads. Parking, rides and the drive between the venues live here and in the schedule. **"Where should I stay?"** is one of these questions: its answer opens onto a live map of the hotels around the reception, each with a photo and its price for the wedding night (Stay22, see below), offered as a reference only. The map loads only when the question is opened |
 | A photograph | One more, directly above the form |
 | **RSVP** | A reply card in numbered steps. Find your invitation, and it offers exactly the seats saved for it — see [RSVP](#rsvp) |
@@ -210,8 +210,7 @@ photographs. The "about 45 miles, about an hour" between the venues is
 an estimate from the two addresses — check it against a map. The Q&A is the
 couple's own questions and answers (given December 2026), reworded to be short.
 
-**Not real yet:** one FAQ answer is unconfirmed (vegetarian and gluten-free
-courses). There is no registry: the gifts note asks anyone who wants to
+**Not real yet:** there is no registry: the gifts note asks anyone who wants to
 contribute to get in touch with Ashley or Victor. The footer still says more
 details are on the way.
 
@@ -245,6 +244,7 @@ that one file:
 | `TRAVEL` | The line under the live hotel map, and the map's name for screen readers. The answer above the map is the `hotels: true` item in `KNOW.items`. There is no hotel list of our own |
 | `STAY22` | The live hotel map's settings: your Stay22 ID, where it is centred, how many nights |
 | `QA.questions` | Either `{ q, first, second }` — the question, then Ashley's answer and Victor's — or `{ q, both }` for one answer from the two of them. Either can add `photos` (and a `photosCaption`), shown under its answers |
+| `PARTY` | The wedding party: each side's label and people (`name`, optional `role`, optional `photo`), and the placeholder jokes. To add a photo, put a square picture in `assets/photos/` as `party-<name>-400.webp`, `-800.webp` and `-400.jpg`, and give that person `photo: partyPhoto('<name>', '<alt text>')` |
 | `KNOW.items` | The practical FAQ |
 
 ### Photographs

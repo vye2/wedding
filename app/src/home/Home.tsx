@@ -8,6 +8,7 @@ import { Rsvp } from './components/Rsvp'
 import { SiteFooter } from './components/SiteFooter'
 import { TheDay } from './components/TheDay'
 import { TopNav } from './components/TopNav'
+import { WeddingParty } from './components/WeddingParty'
 import { useReveal } from './useReveal'
 import s from './Home.module.css'
 
@@ -22,7 +23,8 @@ import s from './Home.module.css'
 
    THE PHOTOGRAPHS go where they mean something: the two of them after
    the schedule, the proposal beside the telling of it in the Q&A, and
-   one more directly above the RSVP form.
+   one more directly above the RSVP form. The wedding party follows the
+   Q&A: more of who we are, before the practical questions.
 
    The RSVP comes after the practical questions, not before them. It is
    the one thing the page asks a guest to DO, and they can answer it
@@ -48,6 +50,7 @@ export function Home() {
         <TheDay />
         <PhotoBand />
         <QandA />
+        <WeddingParty />
         <GoodToKnow />
         <PhotoLead />
         <Rsvp />

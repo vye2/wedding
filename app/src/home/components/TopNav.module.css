@@ -100,3 +100,11 @@
   .links::-webkit-scrollbar { display: none; }
   .link { font-size: 0.66rem; letter-spacing: 0.13em; }
 }
+
+/* Five links have to fit across a phone without scrolling, or the last
+   of them (RSVP, the one that matters) is hidden off the edge. */
+@media (max-width: 62rem) { .links { gap: 0.85rem; } }
+@media (max-width: 22.5rem) {
+  .links { gap: 0.6rem; }
+  .link { letter-spacing: 0.08em; }
+}

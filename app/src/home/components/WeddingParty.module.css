@@ -1,0 +1,98 @@
+.section { padding: var(--step) 0; }
+
+.side + .side { margin-top: clamp(3rem, 7vw, 4.5rem); }
+
+/* "Bridal party" / "Groom's party": the Q&A's name labels, on the
+   thread with paper behind them. */
+.label {
+  display: table;
+  margin: 0 auto clamp(1.4rem, 3vw, 2rem);
+  padding: 0 0.9rem;
+  background: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  color: var(--sage-600);
+}
+
+/* Four equal columns with equal gaps: the middle gap's centre is the
+   page's centre, so the thread passes between the second and third
+   person and behind nobody. */
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.6rem, 3vw, 2.4rem) clamp(1rem, 3vw, 2rem);
+}
+
+@media (max-width: 40rem) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.person { text-align: center; background: var(--ivory); }
+
+.photo,
+.placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 4px;
+}
+.photo { height: auto; object-fit: cover; }
+
+/* The stand-in: an emoji drawn large, its excuse along the bottom. The
+   tile is a size container, so both scale with it. */
+.placeholder {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.placeholder[data-tint="0"] { background: var(--sage-100); }
+.placeholder[data-tint="1"] { background: var(--blush-100); }
+.placeholder[data-tint="2"] { background: var(--cream); }
+.placeholder[data-tint="3"] { background: var(--sage-50); }
+
+.emoji {
+  font-size: 42cqw;
+  line-height: 1;
+  margin-bottom: 12cqw;
+}
+
+.caption {
+  position: absolute;
+  left: 8cqw;
+  right: 8cqw;
+  bottom: 7cqw;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: max(0.78rem, 8.5cqw);
+  line-height: 1.2;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.name {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.role {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

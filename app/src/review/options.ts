@@ -284,7 +284,7 @@ export const SECTIONS: Section[] = [
               },
               {
                 q: 'What if I have a dietary restriction?',
-                a: 'Please note it in your RSVP. The dinner will include vegetarian and gluten-free courses.',
+                a: 'Please let us know in your RSVP. We will do our best to make sure there is something delicious for you, too.',
               },
               {
                 q: 'What will the weather be like?',
@@ -321,7 +321,7 @@ export const SECTIONS: Section[] = [
               },
               {
                 q: 'I have a dietary restriction.',
-                a: 'Please tell us in your RSVP. The dinner will have vegetarian and gluten-free courses, and we want to make sure you are well fed.',
+                a: 'Please tell us in your RSVP, and we will do everything we can to make sure you are well fed.',
               },
               {
                 q: 'What is the weather like in May?',

@@ -1,0 +1,68 @@
+import { PARTY, type PartyMember } from '../content'
+import { Photo } from './Photo'
+import { SectionHead } from './SectionHead'
+import s from './WeddingParty.module.css'
+
+/* =====================================================================
+   THE WEDDING PARTY — a square photo and a name for each friend
+   standing up with us. The bridal party first, then the groom's, each
+   under its own label on the thread.
+
+   Four across on a wide screen, so the thread runs down the gap in the
+   middle of each row; two across on a phone, beside the thread at the
+   left. Someone without a photo yet gets a placeholder from
+   PARTY.placeholders: an emoji on a tinted square, with an excuse.
+   ===================================================================== */
+export function WeddingParty() {
+  // Numbered across both sides, so the two halves don't repeat the same
+  // jokes in the same order.
+  let next = 0
+
+  return (
+    <section className={s.section} id="party" aria-labelledby="party-title" data-thread>
+      <div className="wrap">
+        <SectionHead eyebrow={PARTY.eyebrow} title={PARTY.title} titleId="party-title" intro={PARTY.intro} />
+
+        {PARTY.sides.map((side) => (
+          <div className={s.side} key={side.label}>
+            <h3 className={s.label}>{side.label}</h3>
+            <ul className={s.grid}>
+              {side.members.map((member) => (
+                <Person key={member.name} member={member} placeholder={next++} />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Person({ member, placeholder }: { member: PartyMember; placeholder: number }) {
+  const stand = PARTY.placeholders[placeholder % PARTY.placeholders.length]
+
+  return (
+    <li className={s.person} data-reveal>
+      {member.photo ? (
+        <Photo
+          photo={member.photo}
+          className={s.photo}
+          sizes="(max-width: 40rem) 45vw, (max-width: 62rem) 30vw, 14rem"
+        />
+      ) : (
+        <div
+          className={s.placeholder}
+          data-tint={placeholder % 4}
+          role="img"
+          aria-label={PARTY.placeholderLabel(member.name)}
+          title={PARTY.placeholderLabel(member.name)}
+        >
+          <span className={s.emoji} aria-hidden="true">{stand?.emoji}</span>
+          <span className={s.caption} aria-hidden="true">{stand?.caption}</span>
+        </div>
+      )}
+      <p className={s.name}>{member.name}</p>
+      {member.role ? <p className={s.role}>{member.role}</p> : null}
+    </li>
+  )
+}
