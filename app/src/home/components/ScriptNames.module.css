@@ -1,0 +1,50 @@
+/* --names-h: the height of one name's frame, set by whoever uses this
+   (8rem if nobody does). Everything here is a share of it, so the three
+   pieces keep their proportions at any size. */
+.names {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  color: var(--ink);
+}
+
+.name :global(svg),
+.amp :global(svg) { display: block; height: 100%; width: auto; overflow: visible; }
+
+.name { height: var(--names-h, 8rem); }
+
+/* Ashley's tail and the loop of the V both reach towards the middle:
+   the gaps either side of the "&" keep them clear of it. */
+.first { margin-right: calc(var(--names-h, 8rem) * 0.03); }
+.second { margin-left: calc(var(--names-h, 8rem) * 0.06); }
+
+/* The "&": smaller than a name, in the thread's red, centred on the
+   small letters. */
+.amp {
+  height: calc(var(--names-h, 8rem) * 0.6);
+  margin-top: calc(var(--names-h, 8rem) * 0.24);
+  color: var(--thread);
+  opacity: 0.9;
+}
+
+/* One to a line on a phone: centred, the "&" between them, a little
+   overlap so the three read as one block rather than a list. */
+@media (max-width: 36rem) {
+  .names[data-stack] { flex-direction: column; align-items: center; }
+  .names[data-stack] .first { margin: 0; }
+  .names[data-stack] .second { margin: calc(var(--names-h, 8rem) * -0.1) 0 0; }
+  .names[data-stack] .amp {
+    height: calc(var(--names-h, 8rem) * 0.5);
+    margin: calc(var(--names-h, 8rem) * -0.12) 0 0;
+  }
+}
+
+/* Read aloud and copied, never seen. */
+.text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

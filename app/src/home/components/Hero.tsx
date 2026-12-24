@@ -1,4 +1,5 @@
-import { DATE_LINE, HERO, NAMES } from '../content'
+import { DATE_LINE, HERO } from '../content'
+import { ScriptNames } from './ScriptNames'
 import s from './Hero.module.css'
 
 /* =====================================================================
@@ -16,14 +17,11 @@ export function Hero() {
       <div className={`wrap ${s.inner}`}>
         <p className={s.date}>{DATE_LINE}</p>
 
-        {/* Each name is its own piece so a phone can set them on separate
-            lines (see the stylesheet). The spaces are real ones, so the
-            heading reads "Ashley & Victor" to a screen reader and when
-            copied, whatever the layout does. */}
+        {/* The names, hand-lettered (see ScriptNames). One line on a
+            wide screen, one to a line on a phone. The heading still
+            reads "Ashley & Victor" to a screen reader. */}
         <h1 className={s.names}>
-          <span className={s.name}>{NAMES.first}</span>{' '}
-          <span className={s.amp}>&amp;</span>{' '}
-          <span className={s.name}>{NAMES.second}</span>
+          <ScriptNames stackOnPhones />
         </h1>
 
         <p className={s.line}>{HERO.line}</p>

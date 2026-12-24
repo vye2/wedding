@@ -23,37 +23,16 @@
   animation: rise 1s var(--ease-soft) both;
 }
 
-/* The names carry the page. The script appears exactly twice on this
-   site — here and in the footer — because a script face used more often
-   than that stops being special and starts being a texture.
-
-   Monsieur La Doulaise is a copperplate hand: very large capitals, very
-   small lowercase (the small letters are about a fifth of the font-size
-   tall). So the size is set by the SMALL letters — "shley" and "ictor"
-   have to be readable — and the capitals come out large. Their
-   flourishes reach well outside the line box, above, below and to the
-   left; the margins here are the room for that. */
+/* The names carry the page: hand-lettered (see ScriptNames), at a height
+   that keeps the line of three inside the screen — the row is about 5.4
+   times the height of one name. The lettering's flourishes reach outside
+   their frames, and the margin above is the room for that. */
 .names {
+  --names-h: min(16.5vw, 14.5rem);
   margin: 2.4rem 0 0;
-  font-family: var(--font-script);
-  font-weight: 400;
-  font-size: clamp(6rem, 21.5vw, 16rem);
-  line-height: 1;
-  color: var(--ink);
   background: var(--ivory);
   padding: 0 1rem;
   animation: rise 1s var(--ease-soft) 0.1s both;
-}
-
-/* The script's own ampersand, a little smaller so it reads as a join and
-   not a third name. The V's opening flourish reaches back to the left,
-   so the "&" is nudged towards "Ashley" to sit evenly between the two. */
-.amp {
-  display: inline-block;
-  margin: 0 0.1em 0 -0.06em;
-  font-size: 0.78em;
-  color: var(--thread);
-  opacity: 0.85;
 }
 
 .line {
@@ -145,8 +124,7 @@
    On one line, the names would have to shrink until the small letters
    were a few pixels tall. Stacked, they can stay large. */
 @media (max-width: 36rem) {
-  .names { margin-top: 2.8rem; font-size: clamp(6rem, 43vw, 11.5rem); line-height: 0.62; }
-  .name { display: block; }
-  /* Room below for the curl at the top of the V, which rises into it. */
-  .amp { display: block; margin: 0.1em 0 0.16em; font-size: 0.6em; line-height: 0.8; }
+  /* Ashley, the wider name, is 2.5 times its height: 34vw keeps it
+     inside the screen's gutters. */
+  .names { --names-h: min(34vw, 12rem); margin-top: 2rem; }
 }

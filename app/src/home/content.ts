@@ -335,7 +335,7 @@ export const PARTY = {
     {
       label: 'Bridal party',
       members: [
-        { name: 'Caitlin' },
+        { name: 'Caitlin', photo: partyPhoto('caitlin', 'Caitlin in a flowing cream top, standing in a narrow stone stairway') },
         { name: 'Kiki' },
         { name: 'Sabrina' },
         { name: 'Sonia' },

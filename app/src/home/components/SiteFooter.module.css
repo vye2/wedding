@@ -8,20 +8,13 @@
 /* The thread ends at the footer's top edge — the footer does not carry
    `data-thread` — and the names are what it arrives at.
 
-   The script's second and last appearance on this site. Sized by its
-   small letters, like the hero's (see Hero.module.css), and kept on one
-   line here: this is the sign-off, an echo of the masthead and not a
-   second one. */
+   The hand-lettered names' second and last appearance (see ScriptNames),
+   smaller than the hero's and kept on one line: this is the sign-off,
+   an echo of the masthead and not a second one. */
 .names {
+  /* One line, always: about 5.4 names' heights wide. */
+  --names-h: clamp(3.2rem, 15vw, 6rem);
   margin-top: clamp(2.2rem, 5vw, 3rem);
-  font-family: var(--font-script);
-  font-size: clamp(3.6rem, 21.5vw, 6.8rem);
-  line-height: 1;
-  color: var(--ink);
-}
-.amp {
-  display: inline-block; margin: 0 0.1em 0 -0.06em;
-  color: var(--thread); opacity: 0.85; font-size: 0.8em;
 }
 
 .date {
@@ -66,6 +59,8 @@
    left-aligns beside the thread — the thread has ended by here, so
    there's nothing left to align to, and a centred close reads as one. */
 @media (max-width: 62rem) {
-  .inner { padding-left: var(--gutter); padding-right: var(--gutter); }
+  /* Two class names deep so it beats .wrap's thread-clearing left
+     padding, which pushed the centred footer off-centre. */
+  .footer .inner { padding-left: var(--gutter); padding-right: var(--gutter); }
   .note { max-width: 22rem; }
 }

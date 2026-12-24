@@ -103,7 +103,7 @@ The sections, in the order a guest needs them:
 
 | Section | What it does |
 | --- | --- |
-| Hero | The date, the two names in script (side by side, or one above the other on a phone), the shape of the day in one sentence — and an **RSVP** button that goes straight to the form |
+| Hero | The date, the two names **hand-lettered** — the couple's own artwork, traced into outlines in `app/src/home/names/` so they stay sharp and take the page's ink and red (side by side, or one above the other on a phone; see `ScriptNames`), the shape of the day in one sentence — and an **RSVP** button that goes straight to the form |
 | The day | Organised by **place** — the church, then the restaurant — because "where am I meant to be" is the real question. Each has its address and an "Open in Maps" link; there is no map drawn on the page. The two sit **side by side** on a wide screen, the ceremony left of the thread and the reception right, and stack on a narrow one. The tea ceremony is deliberately absent: it is for the two families only |
 | Photographs | Three from the engagement shoot, whole and side by side at one height (see [Photographs](#photographs)) |
 | **Q&A** | Seven questions about the two of them. Some they answered **one each**, on opposite sides of the thread (Ashley left, Victor right); some they answered **together**, in one block centred on the thread. The proposal question carries the two photographs of it |
