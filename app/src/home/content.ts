@@ -339,7 +339,7 @@ export const PARTY = {
       members: [
         { name: 'Caitlin', photo: partyPhoto('caitlin', 'Caitlin in a flowing cream top, standing in a narrow stone stairway') },
         { name: 'Kiki' },
-        { name: 'Sabrina' },
+        { name: 'Sabrina', photo: partyPhoto('sabrina', 'Sabrina smiling by a red railing in front of ferns') },
         { name: 'Sonia' },
         { name: 'Tamy', photo: partyPhoto('tamy', 'Tamy in a pink áo dài, smiling and holding up a bottle', 780) },
         { name: 'Tiffany', photo: partyPhoto('tiffany', 'Tiffany smiling in the street under red lanterns at night') },
